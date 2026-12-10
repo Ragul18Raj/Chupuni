@@ -1,40 +1,12 @@
-const sidebar = document.querySelector("#right-sidebar");
-const sidebarToggle = document.querySelector("#sidebar-toggle");
-const narrowLayout = window.matchMedia("(max-width: 900px)");
-
-function syncSidebarState() {
-  const isExpanded = narrowLayout.matches
-    ? sidebar.classList.contains("is-expanded")
-    : !sidebar.classList.contains("is-collapsed");
-
-  sidebarToggle.setAttribute("aria-expanded", String(isExpanded));
-  sidebarToggle.setAttribute(
-    "aria-label",
-    isExpanded ? "Collapse navigation" : "Expand navigation"
-  );
-}
-
-sidebarToggle.addEventListener("click", () => {
-  if (narrowLayout.matches) {
-    sidebar.classList.toggle("is-expanded");
-  } else {
-    sidebar.classList.toggle("is-collapsed");
-  }
-  syncSidebarState();
-});
-
-narrowLayout.addEventListener("change", () => {
-  sidebar.classList.remove("is-expanded", "is-collapsed");
-  syncSidebarState();
-});
-
+/* ===== Course filter: subject pills + search box ===== */
 const searchInput = document.querySelector("#course-search");
-const categoryFilter = document.querySelector("#category-filter");
 const categoryPills = [...document.querySelectorAll(".category-pill")];
 const courseCards = [...document.querySelectorAll(".course-card")];
 const emptyState = document.querySelector("#empty-state");
+let currentCategory = "all";
 
-function filterCourses(category) {
+function filterCourses(category = currentCategory) {
+  currentCategory = category;
   const query = searchInput.value.trim().toLowerCase();
   let visibleCount = 0;
 
@@ -43,14 +15,11 @@ function filterCourses(category) {
     pill.classList.toggle("is-active", isActive);
     pill.setAttribute("aria-pressed", String(isActive));
   });
-  categoryFilter.value = category;
 
   courseCards.forEach((card) => {
-    const matchesCategory =
-      category === "all" || card.dataset.category === category;
+    const matchesCategory = category === "all" || card.dataset.category === category;
     const searchableText = `${card.dataset.search} ${card.textContent}`.toLowerCase();
-    const matchesQuery = searchableText.includes(query);
-    const isVisible = matchesCategory && matchesQuery;
+    const isVisible = matchesCategory && searchableText.includes(query);
 
     card.hidden = !isVisible;
     if (isVisible) visibleCount += 1;
@@ -63,14 +32,9 @@ categoryPills.forEach((pill) => {
   pill.addEventListener("click", () => filterCourses(pill.dataset.category));
 });
 
-categoryFilter.addEventListener("change", () => {
-  filterCourses(categoryFilter.value);
-});
+searchInput.addEventListener("input", () => filterCourses());
 
-searchInput.addEventListener("input", () => {
-  filterCourses(categoryFilter.value);
-});
-
+/* ===== Enrollment pop-up (opens from each "Explore" button) ===== */
 const modal = document.querySelector("#enrollment-modal");
 const enrollmentForm = document.querySelector("#enrollment-form");
 const courseSelect = document.querySelector("#enrollment-course");
@@ -96,11 +60,7 @@ function closeEnrollment() {
   if (previousFocus instanceof HTMLElement) previousFocus.focus();
 }
 
-document.querySelectorAll("[data-open-enrollment]").forEach((button) => {
-  button.addEventListener("click", () => openEnrollment());
-});
-
-document.querySelectorAll("[data-course]:not(.continue-button)").forEach((button) => {
+document.querySelectorAll(".enroll-link").forEach((button) => {
   button.addEventListener("click", () => openEnrollment(button.dataset.course));
 });
 
@@ -112,11 +72,6 @@ modal.addEventListener("click", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !modal.hidden) closeEnrollment();
-
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-    event.preventDefault();
-    searchInput.focus();
-  }
 });
 
 enrollmentForm.addEventListener("submit", (event) => {
@@ -128,6 +83,7 @@ enrollmentForm.addEventListener("submit", (event) => {
   formSuccess.focus();
 });
 
+/* ===== "Continue learning" button shows a small message ===== */
 const toast = document.querySelector("#toast");
 let toastTimeout;
 
@@ -141,12 +97,3 @@ document.querySelectorAll(".continue-button").forEach((button) => {
     }, 3000);
   });
 });
-
-document.querySelector("#today-label").textContent = new Intl.DateTimeFormat(
-  undefined,
-  { weekday: "long", month: "long", day: "numeric", year: "numeric" }
-)
-  .format(new Date())
-  .toUpperCase();
-
-syncSidebarState();
