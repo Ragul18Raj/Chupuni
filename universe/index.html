@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chupuni — The Learning Universe</title>
+  <meta name="description" content="An interactive universe where every planet is a skill and every moon is a lesson.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- The whole universe is drawn on this canvas -->
+  <canvas id="universe" aria-hidden="true"></canvas>
+
+  <!-- Custom cursor -->
+  <div id="cursor-ring"></div>
+  <div id="cursor-dot"></div>
+  <div id="cursor-label"></div>
+
+  <!-- Zippy's speech bubble (Zippy himself is drawn on the canvas) -->
+  <div id="bubble" role="status" aria-live="polite"></div>
+
+  <!-- Intro screen -->
+  <section id="intro">
+    <p class="eyebrow">Welcome to</p>
+    <h1 id="title">CHUPUNI</h1>
+    <p class="tagline">A universe where every <b>planet</b> is a skill<br>and every <b>moon</b> is a lesson.</p>
+    <button id="enter" class="btn-glow"><span>Enter the Universe</span></button>
+    <p class="whisper">Move your mouse. The stars are watching.</p>
+  </section>
+
+  <!-- HUD -->
+  <header id="hud" class="hidden">
+    <div class="brand">✦ CHUPUNI</div>
+    <div class="stats">
+      <div class="pill"><span id="lvlname">Stargazer</span> · Lv <b id="lvl">1</b></div>
+      <div class="pill xp">
+        <div class="xpbar"><i id="xpfill"></i></div>
+        <span id="xptext">0 XP</span>
+      </div>
+      <div class="pill"><span id="explored">0/5</span> planets</div>
+      <button class="pill btn" id="sound" type="button" aria-label="Toggle sound" title="Sound on/off">🔊</button>
+      <button class="pill btn" id="reset" type="button" aria-label="Reset progress" title="Reset progress">↺</button>
+    </div>
+  </header>
+
+  <button id="back" class="hidden" type="button">← Back to the galaxy</button>
+
+  <button id="study-btn" class="hidden" type="button">📚 Study Materials</button>
+
+  <div id="planet-title">
+    <small id="pt-tag"></small>
+    <h2 id="pt-name"></h2>
+    <p id="pt-blurb"></p>
+    <div id="pt-dots"></div>
+  </div>
+
+  <aside id="panel" aria-hidden="true"></aside>
+
+  <p id="hint" class="hidden">Move to disturb the stars &nbsp;·&nbsp; Hold the mouse to open a black hole &nbsp;·&nbsp; Click a planet to land</p>
+
+  <!-- Keyboard access: Tab to reach these -->
+  <nav id="sr-nav" aria-label="Planets"></nav>
+
+  <div id="master" aria-hidden="true">
+    <div class="card">
+      <div class="trophy">🏆</div>
+      <h2>Galaxy Master</h2>
+      <p>You conquered every planet in the Chupuni universe. The sun burns brighter because of you.</p>
+      <button id="master-close" class="btn-glow" type="button"><span>Keep exploring</span></button>
+    </div>
+  </div>
+
+  <script src="study.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
