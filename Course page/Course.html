@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>Courses — Chupuni</title>
+  <link rel="stylesheet" href="Course.css">
+  <script src="Course.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Chupuni home">
+          <span class="brand-mark" aria-hidden="true">c</span>
+          <span>chupuni<span class="brand-period">.</span></span>
+        </a>
+        <label class="search-box">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span class="visually-hidden">Search courses</span>
+          <input id="course-search" type="search" placeholder="Search any course..." autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="topbar-actions">
+          <button class="icon-button notification-button" type="button" aria-label="Notifications">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="profile-button" type="button" aria-label="Signed in as Alex Morgan">
+            <span class="avatar avatar-small">AM</span>
+            <span class="profile-name">Alex Morgan</span>
+            <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="welcome-row" aria-labelledby="welcome-title">
+          <div>
+            <p class="eyebrow" id="today-label"></p>
+            <h1 id="welcome-title">Good morning, Alex <span aria-hidden="true">✦</span></h1>
+            <p class="welcome-copy">A little progress each day adds up to big results.</p>
+          </div>
+          <button class="button button-outline" type="button" data-open-enrollment>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+            Enroll in a course
+          </button>
+        </section>
+
+        <section class="overview-grid" aria-label="Learning overview">
+          <article class="overview-card progress-card" id="weekly-goal">
+            <div class="overview-copy">
+              <span class="overview-icon icon-green" aria-hidden="true">↗</span>
+              <span class="overview-label">Weekly learning goal</span>
+              <strong>4.5 <small>/ 6 hrs</small></strong>
+              <span class="overview-note"><b>75%</b> of your goal — keep it up!</span>
+            </div>
+            <div class="progress-ring" role="img" aria-label="75 percent of weekly learning goal">
+              <span>75<small>%</small></span>
+            </div>
+          </article>
+          <article class="overview-card">
+            <span class="overview-icon icon-yellow" aria-hidden="true">✦</span>
+            <span class="overview-label">Courses in progress</span>
+            <strong>03</strong>
+            <span class="overview-note">You're building great momentum</span>
+          </article>
+          <article class="overview-card">
+            <span class="overview-icon icon-purple" aria-hidden="true">▤</span>
+            <span class="overview-label">Lessons completed</span>
+            <strong>28</strong>
+            <span class="overview-note">Across all your learning paths</span>
+          </article>
+        </section>
+
+        <section class="continue-section" aria-labelledby="continue-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
+              <h2 id="continue-title">Continue learning</h2>
+            </div>
+            <a class="text-link" href="#all-courses">View all courses <span aria-hidden="true">→</span></a>
+          </div>
+          <article class="continue-card">
+            <div class="continue-art art-science" aria-hidden="true">
+              <span class="science-orbit orbit-one"></span><span class="science-orbit orbit-two"></span><span class="science-core">✳</span>
+              <span class="art-caption">THE NATURAL<br>WORLD</span>
+            </div>
+            <div class="continue-info">
+              <span class="course-category category-science">SCIENCE</span>
+              <h3>Foundations of Biology</h3>
+              <p>Module 4 <span aria-hidden="true">·</span> Cell structure &amp; function</p>
+              <div class="continue-progress"><span><i></i></span><b>62% complete</b></div>
+            </div>
+            <button class="button button-primary continue-button" type="button" data-course="Foundations of Biology">Continue learning <span aria-hidden="true">→</span></button>
+          </article>
+        </section>
+
+        <section class="courses-section" id="all-courses" aria-labelledby="courses-title">
+          <div class="section-heading courses-heading">
+            <div>
+              <p class="eyebrow">YOUR NEXT BIG IDEA STARTS HERE</p>
+              <h2 id="courses-title">Explore courses</h2>
+            </div>
+            <label class="sort-control">
+              <span class="visually-hidden">Filter by subject</span>
+              <select id="category-filter">
+                <option value="all">All subjects</option>
+                <option value="science">Science</option>
+                <option value="math">Mathematics</option>
+                <option value="technology">Technology</option>
+                <option value="astrology">Astrology</option>
+                <option value="criminology">Criminology</option>
+                <option value="business">Business</option>
+              </select>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg>
+            </label>
+          </div>
+          <div class="category-pills" role="group" aria-label="Filter courses by subject">
+            <button class="category-pill is-active" type="button" data-category="all" aria-pressed="true">All courses <span>06</span></button>
+            <button class="category-pill" type="button" data-category="science" aria-pressed="false">Science</button>
+            <button class="category-pill" type="button" data-category="math" aria-pressed="false">Mathematics</button>
+            <button class="category-pill" type="button" data-category="technology" aria-pressed="false">Technology</button>
+            <button class="category-pill" type="button" data-category="astrology" aria-pressed="false">Astrology</button>
+            <button class="category-pill" type="button" data-category="criminology" aria-pressed="false">Criminology</button>
+            <button class="category-pill" type="button" data-category="business" aria-pressed="false">Business</button>
+          </div>
+          <div class="course-grid" id="course-grid">
+            <article class="course-card" data-category="math" data-search="mathematics everyday algebra numbers equations beginner">
+              <div class="course-art art-math">
+                <span class="art-stamp">01 <i>/ 06</i></span><span class="math-mark mark-a">∑</span><span class="math-mark mark-b">x²</span><span class="math-mark mark-c">π</span><span class="art-title">MATH<br>IN MOTION</span>
+              </div>
+              <div class="course-card-body">
+                <div class="course-meta"><span class="course-category category-math">MATHEMATICS</span><span class="rating">★ 4.9</span></div>
+                <h3>Everyday Algebra</h3>
+                <p>Make sense of numbers, patterns and the world around you.</p>
+                <div class="card-footer"><span>◷ &nbsp;8 lessons <i>·</i> Beginner</span><button type="button" class="enroll-link" data-course="Everyday Algebra">Explore <span aria-hidden="true">→</span></button></div>
+              </div>
+            </article>
+
+            <article class="course-card" data-category="science" data-search="science biology foundations cell nature life">
+              <div class="course-art art-biology">
+                <span class="art-stamp">02 <i>/ 06</i></span><span class="leaf leaf-one"></span><span class="leaf leaf-two"></span><span class="leaf leaf-three"></span><span class="art-title">LIFE,<br>UNFOLDED</span>
+              </div>
+              <div class="course-card-body">
+                <div class="course-meta"><span class="course-category category-science">SCIENCE</span><span class="rating">★ 4.8</span></div>
+                <h3>Foundations of Biology</h3>
+                <p>Discover the tiny systems that make every living thing work.</p>
+                <div class="card-footer"><span>◷ &nbsp;12 lessons <i>·</i> Beginner</span><button type="button" class="enroll-link" data-course="Foundations of Biology">Explore <span aria-hidden="true">→</span></button></div>
+              </div>
+            </article>
+
+            <article class="course-card" data-category="technology" data-search="technology web development coding html css websites digital">
+              <div class="course-art art-tech">
+                <span class="art-stamp">03 <i>/ 06</i></span><span class="code-mark">&lt;/&gt;</span><span class="art-title">BUILD<br>THE WEB</span><span class="tech-lines"></span>
+              </div>
+              <div class="course-card-body">
+                <div class="course-meta"><span class="course-category category-tech">TECHNOLOGY</span><span class="rating">★ 4.9</span></div>
+                <h3>Web Development 101</h3>
+                <p>Turn your ideas into beautiful, working websites from scratch.</p>
+                <div class="card-footer"><span>◷ &nbsp;16 lessons <i>·</i> Beginner</span><button type="button" class="enroll-link" data-course="Web Development 101">Explore <span aria-hidden="true">→</span></button></div>
+              </div>
+            </article>
+
+            <article class="course-card" data-category="astrology" data-search="astrology astronomy zodiac stars sky constellations">
+              <div class="course-art art-astro">
+                <span class="art-stamp">04 <i>/ 06</i></span><span class="star-map">✳ &nbsp;· &nbsp;✦<br>· &nbsp;✧ &nbsp;·</span><span class="art-title">LOOK<br>UPWARD</span><span class="moon-shape"></span>
+              </div>
+              <div class="course-card-body">
+                <div class="course-meta"><span class="course-category category-astro">ASTROLOGY</span><span class="rating">★ 4.7</span></div>
+                <h3>Reading the Night Sky</h3>
+                <p>Explore constellations, celestial cycles and astrology traditions.</p>
+                <div class="card-footer"><span>◷ &nbsp;10 lessons <i>·</i> Beginner</span><button type="button" class="enroll-link" data-course="Reading the Night Sky">Explore <span aria-hidden="true">→</span></button></div>
+              </div>
+            </article>
+
+            <article class="course-card" data-category="criminology" data-search="criminology crime justice investigation forensic society">
+              <div class="course-art art-crime">
+                <span class="art-stamp">05 <i>/ 06</i></span><span class="crime-lines">CASE<br>NO. 2481</span><span class="art-title">SEEK<br>THE WHY</span><span class="evidence-dot"></span>
+              </div>
+              <div class="course-card-body">
+                <div class="course-meta"><span class="course-category category-crime">CRIMINOLOGY</span><span class="rating">★ 4.8</span></div>
+                <h3>Inside Criminology</h3>
+                <p>Understand crime, justice and the evidence behind investigations.</p>
+                <div class="card-footer"><span>◷ &nbsp;14 lessons <i>·</i> Beginner</span><button type="button" class="enroll-link" data-course="Inside Criminology">Explore <span aria-hidden="true">→</span></button></div>
+              </div>
+            </article>
+
+            <article class="course-card" data-category="business" data-search="business finance personal money confidence budgeting">
+              <div class="course-art art-business">
+                <span class="art-stamp">06 <i>/ 06</i></span><span class="coin coin-one">$</span><span class="coin coin-two">↗</span><span class="art-title">MONEY,<br>MADE CLEAR</span>
+              </div>
+              <div class="course-card-body">
+                <div class="course-meta"><span class="course-category category-business">BUSINESS</span><span class="rating">★ 4.9</span></div>
+                <h3>Personal Finance Basics</h3>
+                <p>Build a healthier relationship with saving, spending and planning.</p>
+                <div class="card-footer"><span>◷ &nbsp;9 lessons <i>·</i> Beginner</span><button type="button" class="enroll-link" data-course="Personal Finance Basics">Explore <span aria-hidden="true">→</span></button></div>
+              </div>
+            </article>
+          </div>
+          <p class="empty-state" id="empty-state" hidden>No courses match that search. Try another subject or keyword.</p>
+        </section>
+
+        <footer class="page-footer"><span>Made for curious minds.</span><span>© 2024 Chupuni Learning</span></footer>
+      </div>
+    </main>
+
+    <aside class="right-sidebar" id="right-sidebar" aria-label="Main navigation">
+      <div class="sidebar-top">
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Collapse navigation" aria-expanded="true" aria-controls="right-sidebar">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"></path><path d="M20 5v14"></path></svg>
+        </button>
+        <span class="sidebar-label">MENU</span>
+      </div>
+      <nav class="side-nav">
+        <a class="nav-item" href="#welcome-title" aria-label="Home">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"></path></svg><span>Home</span>
+        </a>
+        <a class="nav-item is-current" href="#all-courses" aria-current="page" aria-label="Explore courses">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"></path><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8"></path></svg><span>Explore</span><i class="nav-indicator"></i>
+        </a>
+        <a class="nav-item" href="#continue-title" aria-label="My learning">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M8 9h8M8 13h5"></path></svg><span>My learning</span>
+        </a>
+        <a class="nav-item" href="#weekly-goal" aria-label="My progress">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"></path><path d="m7 15 4-4 3 2 6-7"></path></svg><span>My progress</span>
+        </a>
+        <a class="nav-item" href="#help" aria-label="Community">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M23 11h-6"></path></svg><span>Community</span>
+        </a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <section class="sidebar-help" id="help">
+        <span class="help-icon" aria-hidden="true">?</span>
+        <strong>Need a hand?</strong>
+        <p>We're always happy to help you learn.</p>
+        <a href="mailto:hello@chupuni.com">Get in touch <span aria-hidden="true">→</span></a>
+      </section>
+      <div class="sidebar-bottom">
+        <a class="nav-item" href="#help" aria-label="Settings">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.8z"></path></svg><span>Settings</span>
+        </a>
+        <button class="nav-item logout-button" type="button" aria-label="Log out">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"></path><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"></path></svg><span>Log out</span>
+        </button>
+      </div>
+      <div class="sidebar-profile">
+        <span class="avatar">AM</span>
+        <span class="sidebar-profile-copy"><strong>Alex Morgan</strong><small>Free learner</small></span>
+        <button class="more-button" type="button" aria-label="More profile options">···</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="enrollment-modal" hidden>
+    <section class="enrollment-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">
+      <button class="modal-close" type="button" aria-label="Close enrollment form">×</button>
+      <div class="modal-heading">
+        <span class="modal-icon" aria-hidden="true">✦</span>
+        <p class="eyebrow">YOUR NEXT CHAPTER</p>
+        <h2 id="modal-title">Start learning</h2>
+        <p id="modal-description">Tell us a little about yourself to get started with a course.</p>
+      </div>
+      <form class="enrollment-form" id="enrollment-form">
+        <label for="student-name">Your name <span>*</span>
+          <input id="student-name" name="name" type="text" placeholder="e.g. Alex Morgan" autocomplete="name" required>
+        </label>
+        <label for="student-email">Email address <span>*</span>
+          <input id="student-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </label>
+        <label for="student-phone">Phone number <span class="optional">(optional)</span>
+          <input id="student-phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel">
+        </label>
+        <label for="enrollment-course">Choose a course <span>*</span>
+          <select id="enrollment-course" name="course" required>
+            <option value="" disabled selected>Select a course</option>
+            <option>Everyday Algebra</option>
+            <option>Foundations of Biology</option>
+            <option>Web Development 101</option>
+            <option>Reading the Night Sky</option>
+            <option>Inside Criminology</option>
+            <option>Personal Finance Basics</option>
+          </select>
+        </label>
+        <label for="student-goal">What would you like to learn?
+          <textarea id="student-goal" name="goal" rows="3" placeholder="Share your goals (optional)"></textarea>
+        </label>
+        <button class="button button-primary submit-button" type="submit">Complete enrollment <span aria-hidden="true">→</span></button>
+        <p class="form-note">Demo only — your details are not sent or stored.</p>
+      </form>
+      <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
+        <span class="success-check" aria-hidden="true">✓</span>
+        <h3>You're on your way!</h3>
+        <p>Your form is complete. Connect an enrollment service to submit your details.</p>
+        <button class="button button-primary success-close" type="button">Back to courses</button>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

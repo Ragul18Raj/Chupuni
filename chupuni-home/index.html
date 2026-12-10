@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chupuni Learning Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== TOP TITLE BAR ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <div>
+        <h1>Chupuni Learning Website</h1>
+        <p class="brand-sub">Front-End Development Track</p>
+      </div>
+    </div>
+    <span class="topbar-tag">HTML · CSS · JavaScript</span>
+  </header>
+
+  <!-- ===================== SPLIT LAYOUT (50 / 50) ===================== -->
+  <main class="split">
+
+    <!-- LEFT HALF: the list of contents (menu) -->
+    <nav class="split-left" aria-label="Learning contents">
+      <p class="menu-label">Contents</p>
+
+      <ul class="menu">
+        <li>
+          <button class="menu-btn" type="button" data-panel="courses" aria-controls="panel" aria-expanded="false">
+            <span class="menu-num">01</span>
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM2 19h20" /></svg>
+            </span>
+            <span class="menu-text">
+              <span class="menu-title">Courses</span>
+              <span class="menu-desc">Structured lessons, beginner to advanced</span>
+            </span>
+            <span class="menu-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </li>
+
+        <li>
+          <button class="menu-btn" type="button" data-panel="study" aria-controls="panel" aria-expanded="false">
+            <span class="menu-num">02</span>
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7" /></svg>
+            </span>
+            <span class="menu-text">
+              <span class="menu-title">Study Material</span>
+              <span class="menu-desc">Notes, cheat sheets and references</span>
+            </span>
+            <span class="menu-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </li>
+
+        <li>
+          <button class="menu-btn" type="button" data-panel="quiz" aria-controls="panel" aria-expanded="false">
+            <span class="menu-num">03</span>
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01" /></svg>
+            </span>
+            <span class="menu-text">
+              <span class="menu-title">Quiz</span>
+              <span class="menu-desc">Test what you have learned</span>
+            </span>
+            <span class="menu-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </li>
+
+        <li>
+          <button class="menu-btn" type="button" data-panel="remarks" aria-controls="panel" aria-expanded="false">
+            <span class="menu-num">04</span>
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" /></svg>
+            </span>
+            <span class="menu-text">
+              <span class="menu-title">Remarks</span>
+              <span class="menu-desc">Feedback, progress and comments</span>
+            </span>
+            <span class="menu-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- RIGHT HALF: default display area (seen before any button is clicked) -->
+    <section class="split-right" aria-label="Welcome">
+      <div class="welcome">
+        <p class="eyebrow">Welcome, learner</p>
+        <h2>Learn to build the web,<br><span>one layer at a time.</span></h2>
+        <p class="welcome-text">
+          Start with structure in HTML, add style with CSS, then bring pages to life with JavaScript.
+          Choose a section on the left to begin.
+        </p>
+
+        <div class="chips">
+          <span class="chip chip-html">HTML</span>
+          <span class="chip chip-css">CSS</span>
+          <span class="chip chip-js">JavaScript</span>
+        </div>
+
+        <!-- Decorative code window -->
+        <figure class="code-card" aria-hidden="true">
+          <div class="code-bar"><i></i><i></i><i></i><span>index.html</span></div>
+<pre><code><span class="t">&lt;h1&gt;</span>Hello, Chupuni!<span class="t">&lt;/h1&gt;</span>
+<span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"learner"</span><span class="t">&gt;</span>
+  Let's build something.
+<span class="t">&lt;/p&gt;</span><span class="cursor"></span></code></pre>
+        </figure>
+
+        <p class="hint"><span aria-hidden="true">&larr;</span> Pick a topic to open it here</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== SLIDE-IN PANEL (right → left, 3/4 width) ===================== -->
+  <!-- Dark layer behind the panel. Clicking it closes the panel. -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+    <header class="panel-head">
+      <div>
+        <p class="panel-kicker" id="panel-kicker">01</p>
+        <h2 class="panel-title" id="panel-title">Section</h2>
+      </div>
+      <button class="panel-close" id="panel-close" type="button" aria-label="Close panel">&times;</button>
+    </header>
+
+    <div class="panel-body">
+      <!--
+        =========================================================
+        TEAM: each section below is the content area for one menu
+        button. Replace the placeholder <div class="placeholder">
+        inside YOUR section with your page content.
+        The id must stay "panel-<data-panel value>".
+        =========================================================
+      -->
+
+      <!-- TEAM MEMBER 1 → COURSES
+           Loads the Course page (../Course page/Course.html) inside the panel.
+           Edit that page's own files; this iframe just displays it. -->
+      <section class="panel-section panel-section--frame" id="panel-courses" data-title="Courses" data-num="01" hidden>
+        <iframe class="panel-frame" src="../Course%20page/Course.html" title="Courses" loading="lazy"></iframe>
+      </section>
+
+      <!-- TEAM MEMBER 2 → STUDY MATERIAL -->
+      <section class="panel-section" id="panel-study" data-title="Study Material" data-num="02" hidden>
+        <div class="placeholder">
+          <p class="placeholder-title">Study Material content goes here</p>
+          <p>Built by Team Member 2</p>
+        </div>
+      </section>
+
+      <!-- TEAM MEMBER 3 → QUIZ -->
+      <section class="panel-section" id="panel-quiz" data-title="Quiz" data-num="03" hidden>
+        <div class="placeholder">
+          <p class="placeholder-title">Quiz content goes here</p>
+          <p>Built by Team Member 3</p>
+        </div>
+      </section>
+
+      <!-- TEAM MEMBER 4 → REMARKS -->
+      <section class="panel-section" id="panel-remarks" data-title="Remarks" data-num="04" hidden>
+        <div class="placeholder">
+          <p class="placeholder-title">Remarks content goes here</p>
+          <p>Built by Team Member 4</p>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
