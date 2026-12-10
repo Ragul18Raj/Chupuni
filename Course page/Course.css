@@ -222,3 +222,126 @@ h1, h2, h3 { font-family: "Manrope", "DM Sans", sans-serif; }
   *::before,
   *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* =========================================================
+   CHUPUNI THEME — black · white · electric lime
+   Colour-only overrides so the Course page matches the home
+   page when it is shown inside the panel. Layout is unchanged.
+   ========================================================= */
+:root {
+  color-scheme: dark;
+  --ink: #f3f3ec;
+  --muted: #8d8d86;
+  --paper: #141414;
+  --page: #0b0b0b;
+  --accent: #c6ff00;
+  --accent-dark: #a8db00;
+  --border: #2a2a2a;
+  --shadow: none;
+}
+body { background: var(--page); }
+::selection { background: #c6ff00; color: #0b0b0b; }
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible { outline-color: #c6ff00; }
+.eyebrow { color: #c6ff00; font-family: "JetBrains Mono", Consolas, monospace; }
+
+.button-primary { color: #0b0b0b; }
+.button-primary:hover { background: #f3f3ec; }
+.text-link:hover, .enroll-link:hover { color: #f3f3ec; }
+
+.continue-card,
+.course-card,
+.enrollment-modal { background: var(--paper); border-color: var(--border); }
+.continue-card { border-left: 4px solid #c6ff00; }
+.course-card:hover { box-shadow: 5px 5px 0 #c6ff00; border-color: #c6ff00; }
+.continue-info p, .course-card p, .card-footer > span, .continue-progress b { color: var(--muted); }
+.continue-progress > span { background: #2a2a2a; }
+.continue-progress i { background: #c6ff00; }
+.card-footer { border-top-color: #2a2a2a; }
+.rating { color: #c6ff00; }
+
+/* ---- Course artwork: bold lime / black / white cards ----
+   Each course keeps its own drawing, recoloured so it pops
+   against the dark page instead of looking washed out. */
+.continue-art, .course-art { filter: none; }
+
+/* dark text + marks on the light artworks */
+.art-science, .art-math, .art-tech, .art-crime { color: #0b0b0b; }
+.art-math .art-title, .art-tech .art-title, .art-crime .art-title { color: #0b0b0b; }
+.art-math .art-stamp, .art-tech .art-stamp, .art-crime .art-stamp { border-color: rgb(11 11 11 / 40%); color: #0b0b0b; }
+.art-math .art-stamp i, .art-tech .art-stamp i, .art-crime .art-stamp i { color: rgb(11 11 11 / 55%); }
+
+/* Continue learning — Biology: solid lime */
+.art-science { background: radial-gradient(circle at 30% 35%, #e4ff7a, #c6ff00 55%, #a8db00); }
+.science-orbit { border-color: rgb(11 11 11 / 45%); }
+.orbit-two { border-color: rgb(11 11 11 / 55%); }
+.science-core { color: #0b0b0b; }
+.art-caption { color: #0b0b0b; }
+
+/* 01 Maths: lime */
+.art-math { background: linear-gradient(135deg, #d8ff4d, #c6ff00 50%, #9fdc00); }
+.art-math::before { border-color: rgb(11 11 11 / 28%); }
+.art-math::after { border-color: rgb(11 11 11 / 22%); }
+.math-mark { color: #0b0b0b; }
+
+/* 02 Biology: black with lime leaves */
+.art-biology { background: radial-gradient(circle at 78% 30%, #2c3d00, #121212 62%); }
+.art-biology::after { border-color: rgb(198 255 0 / 45%); }
+.leaf { background: #c6ff00; }
+.leaf-two { background: #8fd100; }
+.leaf-three { background: #f3f3ec; }
+
+/* 03 Web: white paper with a lime-shadowed code mark */
+.art-tech {
+  background:
+    radial-gradient(rgb(11 11 11 / 10%) 1px, transparent 1.3px) 0 0 / 12px 12px,
+    #f3f3ec;
+}
+.code-mark { color: #0b0b0b; text-shadow: 4px 4px 0 #c6ff00; }
+.tech-lines, .tech-lines::before, .tech-lines::after { border-color: rgb(11 11 11 / 40%); }
+
+/* 04 Astrology: night sky with a lime moon */
+.art-astro { background: radial-gradient(circle at 70% 35%, #1f1f1f, #0b0b0b 70%); }
+.moon-shape { background: #c6ff00; box-shadow: inset -14px -5px 0 #7fb800, 0 0 30px rgb(198 255 0 / 35%); }
+.star-map { color: #f3f3ec; }
+
+/* 05 Criminology: caution-tape stripes */
+.art-crime { background: repeating-linear-gradient(-45deg, #c6ff00 0 16px, #b2eb00 16px 32px); }
+.art-crime::after { border-color: rgb(11 11 11 / 45%); }
+.crime-lines { color: #0b0b0b; }
+.evidence-dot { top: 74px; background: #0b0b0b; box-shadow: 0 0 0 6px rgb(11 11 11 / 18%); }
+
+/* 06 Business: black with lime coins */
+.art-business { background: radial-gradient(circle at 75% 30%, #2c3d00, #121212 62%); }
+.art-business::after { border-color: rgb(198 255 0 / 40%); }
+.coin { background: #c6ff00; border-color: #c6ff00; color: #0b0b0b; }
+.coin-two { background: #f3f3ec; border-color: #f3f3ec; }
+
+.course-category,
+.category-science, .category-math, .category-tech,
+.category-astro, .category-crime, .category-business {
+  background: transparent; color: #c6ff00; border: 1px solid rgb(198 255 0 / 45%);
+}
+
+.search-box { background: var(--paper); border-color: var(--border); color: var(--muted); }
+.search-box:focus-within { border-color: #c6ff00; }
+.search-box input::placeholder { color: #6f6f69; }
+.category-pill { border-color: var(--border); color: var(--muted); }
+.category-pill:hover { border-color: #c6ff00; color: #c6ff00; }
+.category-pill.is-active { color: #0b0b0b; }
+.category-pill span { color: rgb(11 11 11 / 55%); }
+.category-pill:not(.is-active) span { color: #6f6f69; }
+
+.modal-backdrop { background: rgb(0 0 0 / 65%); }
+.modal-close { background: #1e1e1e; color: var(--muted); }
+.modal-close:hover { background: #c6ff00; color: #0b0b0b; }
+.modal-icon, .success-check { background: #c6ff00; color: #0b0b0b; }
+.modal-heading > p:last-child, .form-note, .form-success p, .enrollment-form .optional { color: var(--muted); }
+.enrollment-form > label { color: #d5d5ce; }
+.enrollment-form > label > span:not(.optional) { color: #c6ff00; }
+.enrollment-form input, .enrollment-form select, .enrollment-form textarea {
+  background: #0b0b0b; border-color: var(--border); color: var(--ink);
+}
+.enrollment-form input:focus, .enrollment-form select:focus, .enrollment-form textarea:focus { border-color: #c6ff00; }
+.enrollment-form select option { background: #141414; }
+.toast { background: #c6ff00; color: #0b0b0b; font-weight: 600; }

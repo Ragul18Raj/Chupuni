@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Remarks — Chupuni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Remarks.css">
+  <script src="Remarks.js" defer></script>
+</head>
+<body>
+  <main class="remarks">
+
+    <!-- =================== REPORT CARD =================== -->
+    <section class="report" aria-labelledby="report-title">
+      <div class="report-head">
+        <div>
+          <p class="eyebrow">&gt; progress.log</p>
+          <h2 id="report-title">Your report <span class="hl">card.</span></h2>
+          <p class="lead">Built from your quiz rounds on this device. The more you play, the sharper it gets.</p>
+        </div>
+        <div class="stamp" id="stamp" aria-label="Overall grade">
+          <span class="stamp-grade" id="stamp-grade">&ndash;</span>
+          <span class="stamp-text">overall</span>
+        </div>
+      </div>
+
+      <!-- Shown when there are no quiz attempts yet -->
+      <div class="empty" id="report-empty" hidden>
+        <p class="empty-big">Nothing to grade yet.</p>
+        <p>Play one quiz round and this page fills itself in — scores, strong topics, weak spots and a trainer's note.</p>
+        <button class="btn btn-primary" type="button" id="go-quiz">Take a quiz <span aria-hidden="true">&rarr;</span></button>
+      </div>
+
+      <div class="report-body" id="report-body">
+        <!-- Trainer's note, typed out -->
+        <blockquote class="note" aria-live="polite">
+          <p class="note-label">Trainer's note</p>
+          <p class="note-text"><span id="note-text"></span><span class="caret" aria-hidden="true"></span></p>
+        </blockquote>
+
+        <ul class="kpis" id="kpis"></ul>
+
+        <div class="report-grid">
+          <div class="panel-box">
+            <div class="box-head">
+              <p class="label">By topic</p>
+              <p class="box-sub">accuracy across all rounds</p>
+            </div>
+            <ul class="meters" id="meters"></ul>
+          </div>
+
+          <div class="panel-box">
+            <div class="box-head">
+              <p class="label">Score trail</p>
+              <p class="box-sub">last 10 rounds &middot; dashed line = 70% target</p>
+            </div>
+            <div class="chart" id="chart">
+              <svg id="chart-svg" viewBox="0 0 400 180" preserveAspectRatio="none" role="img" aria-label="Quiz scores over time"></svg>
+              <div class="chart-tip" id="chart-tip" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="box-head">
+            <p class="label">Weak spots</p>
+            <p class="box-sub">concepts you missed most &mdash; tap one for a quick tip</p>
+          </div>
+          <div class="spots" id="spots"></div>
+          <p class="spot-tip" id="spot-tip" hidden></p>
+        </div>
+
+        <div class="report-foot">
+          <button class="link-btn" type="button" id="clear-history">Reset my quiz history</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== LEAVE A REMARK =================== -->
+    <section class="compose" aria-labelledby="compose-title">
+      <div class="compose-intro">
+        <p class="eyebrow">&gt; feedback --new</p>
+        <h2 id="compose-title">Leave a <span class="hl">remark.</span></h2>
+        <p class="lead">How was the session? Pin a note to the wall &mdash; what clicked, what didn't, what you want next.</p>
+      </div>
+
+      <form class="form" id="remark-form" novalidate>
+        <div class="field">
+          <p class="label" id="energy-label">Session energy</p>
+          <div class="energy" id="energy" role="radiogroup" aria-labelledby="energy-label">
+            <!-- built by Remarks.js -->
+          </div>
+          <p class="energy-word" id="energy-word">Tap a bar</p>
+        </div>
+
+        <div class="field">
+          <p class="label" id="topic-label">About</p>
+          <div class="chips" id="topic-chips" role="radiogroup" aria-labelledby="topic-label">
+            <button type="button" class="chip" role="radio" aria-checked="true" data-value="General">General</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-value="HTML">HTML</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-value="CSS">CSS</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-value="JavaScript">JavaScript</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-value="Quiz">Quiz</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <p class="label" id="tags-label">Quick tags <span>(pick any)</span></p>
+          <div class="chips" id="tag-chips" role="group" aria-labelledby="tags-label">
+            <button type="button" class="chip chip-tag" aria-pressed="false">Clear explanations</button>
+            <button type="button" class="chip chip-tag" aria-pressed="false">Need more examples</button>
+            <button type="button" class="chip chip-tag" aria-pressed="false">Too fast</button>
+            <button type="button" class="chip chip-tag" aria-pressed="false">More practice please</button>
+            <button type="button" class="chip chip-tag" aria-pressed="false">Loved the quiz</button>
+            <button type="button" class="chip chip-tag" aria-pressed="false">Confused me</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="remark-text">Your remark</label>
+          <div class="textarea-wrap">
+            <textarea id="remark-text" maxlength="280" rows="4" placeholder="e.g. Flexbox finally makes sense. Grid next please!"></textarea>
+            <span class="counter" id="counter" aria-live="polite">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" class="c-bg" /><circle cx="12" cy="12" r="9" class="c-fg" id="counter-ring" /></svg>
+              <b id="counter-num">280</b>
+            </span>
+          </div>
+        </div>
+
+        <div class="field field-row">
+          <div class="name-field">
+            <label class="label" for="remark-name">Name <span>(optional)</span></label>
+            <input id="remark-name" type="text" maxlength="40" placeholder="Anonymous learner" autocomplete="off">
+          </div>
+          <button class="btn btn-primary btn-big" type="submit" id="pin-btn">
+            Pin it to the wall <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- =================== THE WALL =================== -->
+    <section class="wall-section" aria-labelledby="wall-title">
+      <div class="wall-head">
+        <div>
+          <p class="eyebrow">&gt; cat wall.txt</p>
+          <h2 id="wall-title">The <span class="hl">wall.</span> <small id="wall-count">0 notes</small></h2>
+        </div>
+        <div class="wall-tools">
+          <div class="chips chips-sm" id="wall-filter" role="radiogroup" aria-label="Filter notes">
+            <button type="button" class="chip" role="radio" aria-checked="true" data-value="All">All</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-value="General">General</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-value="HTML">HTML</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-value="CSS">CSS</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-value="JavaScript">JS</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-value="Quiz">Quiz</button>
+          </div>
+          <label class="sort">
+            <span class="visually-hidden">Sort notes</span>
+            <select id="wall-sort">
+              <option value="new">Newest first</option>
+              <option value="top">Most +1</option>
+              <option value="energy">Highest energy</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="wall" id="wall"></div>
+      <div class="wall-empty" id="wall-empty">
+        <p>The wall is empty.</p>
+        <span>Be the first to pin something up there.</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

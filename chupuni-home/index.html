@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chupuni Learning Website</title>
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Chupuni Learning Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,19 +17,27 @@
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
       <div>
-        <h1>Chupuni Learning Website</h1>
-        <p class="brand-sub">Front-End Development Track</p>
+        <h1>Chupuni <span>Learning Academy</span></h1>
+        <p class="brand-sub">Pre-Placement Training</p>
       </div>
     </div>
-    <span class="topbar-tag">HTML · CSS · JavaScript</span>
+
+    <!-- Filled in by script.js from the Quiz page's saved results -->
+    <p class="topbar-score" id="topbar-score" hidden>
+      <span class="topbar-score-dot" aria-hidden="true"></span>
+      Best quiz <b id="topbar-score-value">0%</b>
+    </p>
   </header>
 
-  <!-- ===================== SPLIT LAYOUT (50 / 50) ===================== -->
+  <!-- ===================== LAYOUT: slim menu rail + wide stage ===================== -->
   <main class="split">
 
-    <!-- LEFT HALF: the list of contents (menu) -->
+    <!-- LEFT: the list of contents (menu) -->
     <nav class="split-left" aria-label="Learning contents">
-      <p class="menu-label">Contents</p>
+      <div class="menu-head">
+        <p class="menu-label">Contents</p>
+        <p class="menu-count">// 04 sections</p>
+      </div>
 
       <ul class="menu">
         <li>
@@ -87,45 +96,66 @@
           </button>
         </li>
       </ul>
+
+      <p class="menu-tip">
+        <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd>
+        <span>open a section &middot; <kbd>Esc</kbd> closes it</span>
+      </p>
     </nav>
 
-    <!-- RIGHT HALF: default display area (seen before any button is clicked) -->
-    <section class="split-right" aria-label="Welcome">
+    <!-- RIGHT: the stage (seen before any button is clicked) -->
+    <section class="split-right" aria-labelledby="welcome-title">
+      <div class="stage-grid" aria-hidden="true"></div>
+
       <div class="welcome">
-        <p class="eyebrow">Welcome, learner</p>
-        <h2>Learn to build the web,<br><span>one layer at a time.</span></h2>
+        <p class="eyebrow"><span class="prompt">&gt;</span> hello, learner<span class="cursor"></span></p>
+        <h2 id="welcome-title">
+          Welcome to the
+          <span class="hl">Chupuni
+            <svg class="squiggle" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M3 15 C 40 4, 70 22, 108 12 S 175 3, 212 14 S 270 20, 297 8" />
+            </svg>
+          </span>
+          Learning Academy
+        </h2>
         <p class="welcome-text">
-          Start with structure in HTML, add style with CSS, then bring pages to life with JavaScript.
-          Choose a section on the left to begin.
+          Your pre-placement training ground. Learn it, break it, fix it &mdash;
+          then prove it in the quiz.
         </p>
+      </div>
 
-        <div class="chips">
-          <span class="chip chip-html">HTML</span>
-          <span class="chip chip-css">CSS</span>
-          <span class="chip chip-js">JavaScript</span>
+      <!-- Hero picture + hand-placed stickers -->
+      <figure class="hero">
+        <div class="hero-disc" aria-hidden="true"></div>
+        <div class="hero-ring" aria-hidden="true"></div>
+        <img class="hero-img" src="images/home-hero.webp" alt="Two smiling trainers giving a thumbs up" width="559" height="900">
+
+        <span class="sticker s-1" aria-hidden="true">&lt;div&gt;</span>
+        <span class="sticker s-2" aria-hidden="true">display: flex;</span>
+        <span class="sticker s-3" aria-hidden="true">{ }</span>
+        <span class="sticker s-4" aria-hidden="true">console.log("hi")</span>
+        <span class="note" aria-hidden="true">
+          code compiled.<br>first try.
+          <svg viewBox="0 0 60 40"><path d="M4 6 C 22 6, 40 14, 52 32 M44 30 l8 3 l0 -9" /></svg>
+        </span>
+      </figure>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Learn</span><i>&#10033;</i><span>Build</span><i>&#10033;</i><span>Break</span><i>&#10033;</i><span>Fix</span><i>&#10033;</i><span>Repeat</span><i>&#10033;</i>
+          <span>Learn</span><i>&#10033;</i><span>Build</span><i>&#10033;</i><span>Break</span><i>&#10033;</i><span>Fix</span><i>&#10033;</i><span>Repeat</span><i>&#10033;</i>
         </div>
-
-        <!-- Decorative code window -->
-        <figure class="code-card" aria-hidden="true">
-          <div class="code-bar"><i></i><i></i><i></i><span>index.html</span></div>
-<pre><code><span class="t">&lt;h1&gt;</span>Hello, Chupuni!<span class="t">&lt;/h1&gt;</span>
-<span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"learner"</span><span class="t">&gt;</span>
-  Let's build something.
-<span class="t">&lt;/p&gt;</span><span class="cursor"></span></code></pre>
-        </figure>
-
-        <p class="hint"><span aria-hidden="true">&larr;</span> Pick a topic to open it here</p>
       </div>
     </section>
   </main>
 
-  <!-- ===================== SLIDE-IN PANEL (right → left, 3/4 width) ===================== -->
+  <!-- ===================== SLIDE-IN PANEL (right → left, full screen) ===================== -->
   <!-- Dark layer behind the panel. Clicking it closes the panel. -->
   <div class="overlay" id="overlay"></div>
 
   <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
     <header class="panel-head">
-      <div>
+      <div class="panel-heading">
         <p class="panel-kicker" id="panel-kicker">01</p>
         <h2 class="panel-title" id="panel-title">Section</h2>
       </div>
@@ -157,20 +187,16 @@
         </div>
       </section>
 
-      <!-- TEAM MEMBER 3 → QUIZ -->
-      <section class="panel-section" id="panel-quiz" data-title="Quiz" data-num="03" hidden>
-        <div class="placeholder">
-          <p class="placeholder-title">Quiz content goes here</p>
-          <p>Built by Team Member 3</p>
-        </div>
+      <!-- TEAM MEMBER 3 → QUIZ
+           Loads the Quiz page (../Quiz page/Quiz.html) inside the panel. -->
+      <section class="panel-section panel-section--frame" id="panel-quiz" data-title="Quiz" data-num="03" hidden>
+        <iframe class="panel-frame" src="../Quiz%20page/Quiz.html" title="Quiz" loading="lazy"></iframe>
       </section>
 
-      <!-- TEAM MEMBER 4 → REMARKS -->
-      <section class="panel-section" id="panel-remarks" data-title="Remarks" data-num="04" hidden>
-        <div class="placeholder">
-          <p class="placeholder-title">Remarks content goes here</p>
-          <p>Built by Team Member 4</p>
-        </div>
+      <!-- TEAM MEMBER 4 → REMARKS
+           Loads the Remarks page (../Remarks page/Remarks.html) inside the panel. -->
+      <section class="panel-section panel-section--frame" id="panel-remarks" data-title="Remarks" data-num="04" hidden>
+        <iframe class="panel-frame" src="../Remarks%20page/Remarks.html" title="Remarks" loading="lazy"></iframe>
       </section>
     </div>
   </aside>
