@@ -55,6 +55,19 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   message.textContent = '';
 
+  emailInput.setCustomValidity('');
+
+  const emailValue = emailInput.value.trim();
+
+  if (isRegistering) {
+    if (emailValue === '') {
+      emailInput.setCustomValidity('Email is required for registration.');
+    } 
+    else if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(emailValue)) {
+      emailInput.setCustomValidity('Please enter a valid Gmail address!');
+    }
+  }
+
   if (isRegistering && !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(passwordInput.value)) {
     passwordInput.setCustomValidity('Use at least 8 characters, including uppercase, lowercase, and a number.');
   } else {
