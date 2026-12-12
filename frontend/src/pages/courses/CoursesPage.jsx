@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useToast } from '../../context/contexts.js';
-import { CATEGORIES, COURSES } from '../../data/courses.js';
+import { CATEGORIES, categoryName, COURSES } from '../../data/courses.js';
 import { useLinkedParam } from '../../hooks/useLinkedParam.js';
 import { useStore } from '../../hooks/useStore.js';
 import { KEYS } from '../../lib/storage.js';
@@ -27,6 +27,9 @@ export default function CoursesPage({ active }) {
   useLinkedParam('q', active, value => { setQuery(value); setCategory('all'); });
 
   const visible = COURSES.filter(course => matches(course, category, query));
+  // The course enrolled in most recently, or undefined before the first enrolment
+  const current = COURSES.find(course => course.title === enrolled.at(-1));
+  const showGrid = () => gridRef.current.scrollIntoView({ behavior: 'smooth' });
 
   return (
     <div className="course-page">
@@ -34,10 +37,10 @@ export default function CoursesPage({ active }) {
         <section className="continue-section" aria-labelledby="continue-title">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
-              <h2 id="continue-title">Continue learning</h2>
+              <p className="eyebrow">{current ? 'PICK UP WHERE YOU LEFT OFF' : 'START HERE'}</p>
+              <h2 id="continue-title">{current ? 'Continue learning' : 'Start learning'}</h2>
             </div>
-            <button className="text-link" type="button" onClick={() => gridRef.current.scrollIntoView({ behavior: 'smooth' })}>
+            <button className="text-link" type="button" onClick={showGrid}>
               View all courses <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -45,20 +48,33 @@ export default function CoursesPage({ active }) {
             <div className="continue-art art-science" aria-hidden="true">
               <span className="science-orbit orbit-one" /><span className="science-orbit orbit-two" />
               <span className="science-core">✳</span>
-              <span className="art-caption">THE NATURAL<br />WORLD</span>
+              <span className="art-caption">
+                {current ? <>{current.artTitle[0]}<br />{current.artTitle[1]}</> : <>PICK YOUR<br />FIRST COURSE</>}
+              </span>
             </div>
-            <div className="continue-info">
-              <span className="course-category">SCIENCE</span>
-              <h3>Foundations of Biology</h3>
-              <p>Module 4 <span aria-hidden="true">·</span> Cell structure &amp; function</p>
-              <div className="continue-progress"><span><i /></span><b>62% complete</b></div>
-            </div>
+            {current ? (
+              <div className="continue-info">
+                <span className="course-category">{categoryName(current.category).toUpperCase()}</span>
+                <h3>{current.title}</h3>
+                <p>
+                  {current.lessons} lessons <span aria-hidden="true">·</span> {current.level}{' '}
+                  <span aria-hidden="true">·</span> Enrolled
+                  {enrolled.length > 1 && <> <span aria-hidden="true">·</span> {enrolled.length - 1} more enrolled</>}
+                </p>
+              </div>
+            ) : (
+              <div className="continue-info">
+                <span className="course-category">NOT ENROLLED YET</span>
+                <h3>Choose your first course</h3>
+                <p>Explore the courses below and enrol in one. It will show up here.</p>
+              </div>
+            )}
             <button
               className="button button-primary continue-button"
               type="button"
-              onClick={() => toast("You're ready to continue Foundations of Biology.")}
+              onClick={current ? () => toast(`Lessons for ${current.title} are on the way. Your enrolment is saved.`) : showGrid}
             >
-              Continue learning <span aria-hidden="true">→</span>
+              {current ? 'Continue learning' : 'Browse courses'} <span aria-hidden="true">→</span>
             </button>
           </article>
         </section>

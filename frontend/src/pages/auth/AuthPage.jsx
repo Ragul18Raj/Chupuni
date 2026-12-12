@@ -86,7 +86,12 @@ export default function AuthPage() {
             <p className="auth-eyebrow"><span aria-hidden="true">&gt;</span> you are logged in</p>
             <h1>Hi, <span>{user.name}.</span></h1>
             <p className="auth-intro">{user.email}</p>
-            <button className="auth-submit auth-submit--wide" type="button" onClick={logout}>Log out</button>
+            <button
+              className="auth-submit auth-submit--wide" type="button"
+              onClick={() => { logout(); toast('Logged out. See you soon.'); }}
+            >
+              Log out
+            </button>
           </section>
         ) : (
           <section className="auth-card" aria-labelledby="auth-title">

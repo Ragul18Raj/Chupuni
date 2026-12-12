@@ -1,0 +1,15 @@
+# Dependencies and build output (recreate with npm install / npm run build)
+node_modules/
+dist/
+
+# Logs and editor / OS clutter
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment files
+.env
+.env.*

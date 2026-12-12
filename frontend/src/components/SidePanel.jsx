@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, useLayoutEffect, useRef, useState } from 'react';
 import { SECTIONS } from '../data/sections.jsx';
 import ErrorBoundary from './ErrorBoundary.jsx';
 
@@ -14,7 +14,10 @@ export default function SidePanel({ section, onClose }) {
   if (section && section !== shown) setShown(section);
   if (section && !visited.includes(section.id)) setVisited([...visited, section.id]);
 
-  useEffect(() => {
+  /* A layout effect, so it runs before the pages' own effects. A page that
+     scrolls to something (Study opened from "Read the note on …") then wins,
+     instead of being sent back to the top by this reset. */
+  useLayoutEffect(() => {
     if (!section) return;
     bodyRef.current.scrollTop = 0;
     panelRef.current.focus({ preventScroll: true });

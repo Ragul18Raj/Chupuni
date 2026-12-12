@@ -73,10 +73,6 @@
 .course-page .continue-info h3 { margin: 8px 0 2px; font-size: 17px; font-weight: 700; letter-spacing: -.25px; }
 .course-page .continue-info p { margin: 0; color: #8a9491; font-size: 12px; }
 .course-page .continue-info p span { padding: 0 4px; color: #bbc1bc; }
-.course-page .continue-progress { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
-.course-page .continue-progress > span { width: min(200px, 55%); height: 6px; overflow: hidden; border-radius: 99px; background: #edf1ed; }
-.course-page .continue-progress i { display: block; width: 62%; height: 100%; border-radius: inherit; background: #5a8b6d; }
-.course-page .continue-progress b { color: #7f8985; font-size: 11px; font-weight: 500; }
 .course-page .continue-button { flex: 0 0 auto; margin: 0 10px 0 auto; }
 
 /* ===== Category tags ===== */
@@ -201,8 +197,6 @@
   .course-page .orbit-two { top: 16px; left: 14px; width: 59px; height: 59px; }
   .course-page .science-core { top: 22px; left: 34px; font-size: 34px; }
   .course-page .art-caption { font-size: 7px; }
-  .course-page .continue-progress { flex-wrap: wrap; gap: 5px; margin-top: 9px; }
-  .course-page .continue-progress > span { width: 100%; }
   .course-page .continue-button { width: 100%; margin: 0; }
   .course-page .category-pills { margin-right: -16px; padding-right: 16px; }
   .course-page .course-grid { grid-template-columns: 1fr; }
@@ -244,9 +238,7 @@
 .course-page .enrollment-modal { background: var(--paper); border-color: var(--border); }
 .course-page .continue-card { border-left: 4px solid #c6ff00; }
 .course-page .course-card:hover { box-shadow: 5px 5px 0 #c6ff00; border-color: #c6ff00; }
-.course-page .continue-info p, .course-page .course-card p, .course-page .card-footer > span, .course-page .continue-progress b { color: var(--muted); }
-.course-page .continue-progress > span { background: #2a2a2a; }
-.course-page .continue-progress i { background: #c6ff00; }
+.course-page .continue-info p, .course-page .course-card p, .course-page .card-footer > span { color: var(--muted); }
 .course-page .card-footer { border-top-color: #2a2a2a; }
 .course-page .rating { color: #c6ff00; }
 
