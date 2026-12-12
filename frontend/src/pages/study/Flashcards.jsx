@@ -1,17 +1,15 @@
 import { useState } from 'react';
-import Code from '../../components/Code.jsx';
 import { isTyping, useKeydown } from '../../hooks/useKeydown.js';
-import { TOPIC_NAME } from '../../lib/report.js';
 import { shuffle } from '../../lib/utils.js';
 
-/* "Again" sends a card to the back of the pile; "Got it" takes it out */
-export default function Flashcards({ notes, active, onAnswer }) {
-  const [pile, setPile] = useState(() => shuffle(notes));
+/* One card per study material: the title on the front, its summary on the
+   back. "Again" sends a card to the back of the pile; "Got it" takes it out. */
+export default function Flashcards({ materials, active, onOpen }) {
+  const [pile, setPile] = useState(() => shuffle(materials));
   const [flipped, setFlipped] = useState(false);
   const card = pile[0];
 
   function answer(gotIt) {
-    onAnswer(card.concept, gotIt);
     setPile(gotIt ? pile.slice(1) : [...pile.slice(1), card]);
     setFlipped(false);
   }
@@ -27,8 +25,8 @@ export default function Flashcards({ notes, active, onAnswer }) {
     return (
       <div className="flash-done">
         <p>Pile cleared.</p>
-        <span>You got through all {notes.length} {notes.length === 1 ? 'card' : 'cards'}.</span>
-        <button type="button" onClick={() => setPile(shuffle(notes))}>Go again ↻</button>
+        <span>You got through all {materials.length} {materials.length === 1 ? 'card' : 'cards'}.</span>
+        <button type="button" onClick={() => setPile(shuffle(materials))}>Go again ↻</button>
       </div>
     );
   }
@@ -36,16 +34,16 @@ export default function Flashcards({ notes, active, onAnswer }) {
   return (
     <div className="flash">
       <p className="flash-count">{pile.length} {pile.length === 1 ? 'card' : 'cards'} left</p>
-      <div className={`flash-card${flipped ? ' is-flipped' : ''}`} key={`${card.concept}-${pile.length}`}>
+      <div className={`flash-card${flipped ? ' is-flipped' : ''}`} key={`${card.id}-${pile.length}`}>
         <button type="button" className="flash-side flash-front" inert={flipped} onClick={() => setFlipped(true)}>
-          <span>{TOPIC_NAME[card.topic]}</span>
-          <b>{card.concept}</b>
+          <span>Material {card.order}</span>
+          <b>{card.title}</b>
           <small>Say what you know about it, then flip.</small>
         </button>
         <div className="flash-side flash-back" inert={!flipped}>
-          <b>{card.concept}</b>
-          <p>{card.tip}</p>
-          <Code code={card.code} />
+          <b>{card.title}</b>
+          <p>{card.summary}</p>
+          <button type="button" className="flash-open" onClick={() => onOpen(card.id)}>Read the full material →</button>
         </div>
       </div>
       <div className="flash-actions">

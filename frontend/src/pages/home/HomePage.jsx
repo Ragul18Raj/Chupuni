@@ -44,7 +44,7 @@ export default function HomePage() {
   }, [section]);
 
   useEffect(() => {
-    document.title = section ? `${section.title} | Chupuni` : 'Chupuni Learning Academy';
+    document.title = section ? `${section.title} | Chupuni` : 'Chupuni Course Learning Platform';
     document.body.classList.toggle('panel-open', Boolean(section));
     return () => document.body.classList.remove('panel-open');
   }, [section]);

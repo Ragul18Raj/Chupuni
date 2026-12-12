@@ -1,26 +1,25 @@
 import { useState } from 'react';
-import { roundPercent, TOPIC_NAME } from '../../lib/report.js';
 import { shortDate } from '../../lib/utils.js';
 
 const W = 400, H = 180, PAD = 12;
+const PASS = 60;
 const yOf = pct => H - PAD - (pct / 100) * (H - PAD * 2);
 
-/* Line chart of recent scores. The line is SVG; the dots are normal buttons
-   on top, so they stay round at any width and can be reached with Tab. */
-export default function ScoreTrail({ runs, firstNumber }) {
+/* Line chart of recent quiz attempts (all courses). The line is SVG; the dots
+   are normal buttons on top, so they stay round at any width and can be
+   reached with Tab. The dashed line is the 60% pass mark. */
+export default function ScoreTrail({ attempts, firstNumber }) {
   const [openIndex, setOpenIndex] = useState(null);
 
-  const points = runs.map((run, i) => ({
-    run,
+  const points = attempts.map((attempt, i) => ({
+    attempt,
     number: firstNumber + i,
-    pct: roundPercent(run),
-    x: runs.length === 1 ? W / 2 : PAD + (i * (W - PAD * 2)) / (runs.length - 1),
-    y: yOf(roundPercent(run)),
+    x: attempts.length === 1 ? W / 2 : PAD + (i * (W - PAD * 2)) / (attempts.length - 1),
+    y: yOf(attempt.percentage),
   }));
   const line = points.map(({ x, y }, i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
   const area = `${line} L${points.at(-1).x} ${H - PAD} L${points[0].x} ${H - PAD} Z`;
   const at = ({ x, y }) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
-  const name = run => TOPIC_NAME[run.topic] ?? run.topic;
   const open = points[openIndex];
 
   return (
@@ -33,8 +32,8 @@ export default function ScoreTrail({ runs, firstNumber }) {
           </linearGradient>
         </defs>
         {[0, 50, 100].map(v => <line key={v} className="grid-line" x1="0" x2={W} y1={yOf(v)} y2={yOf(v)} />)}
-        <line className="target" x1="0" x2={W} y1={yOf(70)} y2={yOf(70)} />
-        {runs.length > 1 && <path className="area" d={area} />}
+        <line className="target" x1="0" x2={W} y1={yOf(PASS)} y2={yOf(PASS)} />
+        {attempts.length > 1 && <path className="area" d={area} />}
         <path className="line" d={line} />
       </svg>
 
@@ -43,11 +42,11 @@ export default function ScoreTrail({ runs, firstNumber }) {
       <div className="chart-dots">
         {points.map((p, i) => (
           <button
-            key={p.number}
+            key={p.attempt.id}
             type="button"
             className="chart-dot"
             style={at(p)}
-            aria-label={`Round ${p.number} · ${name(p.run)} · ${p.pct}% · ${shortDate(p.run.date)}`}
+            aria-label={`Attempt ${p.number} · ${p.attempt.course.title} · ${p.attempt.percentage}% · ${shortDate(p.attempt.submittedAt)}`}
             onMouseEnter={() => setOpenIndex(i)}
             onFocus={() => setOpenIndex(i)}
             onMouseLeave={() => setOpenIndex(null)}
@@ -57,7 +56,7 @@ export default function ScoreTrail({ runs, firstNumber }) {
       </div>
       {open && (
         <div className="chart-tip" style={at(open)}>
-          <b>#{open.number} {name(open.run)}</b> · {open.run.score}/{open.run.total} · {shortDate(open.run.date)}
+          <b>#{open.number} {open.attempt.course.title}</b> · {open.attempt.marks}/{open.attempt.totalMarks} · {shortDate(open.attempt.submittedAt)}
         </div>
       )}
     </div>

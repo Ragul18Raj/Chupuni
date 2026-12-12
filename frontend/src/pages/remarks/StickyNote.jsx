@@ -16,10 +16,10 @@ export default function StickyNote({ note, isNew, onPlus, onRemove }) {
   const h = hash(note.id);
   const className = ['sticky', LOOKS[h % 3], isNew && 'is-new', leaving && 'is-leaving'].filter(Boolean).join(' ');
 
-  function remove() {
+  async function remove() {
     if (leaving || !window.confirm('Remove this note from the wall?')) return;
     setLeaving(true);
-    setTimeout(onRemove, 340); // let the note fall off first
+    if (!(await onRemove())) setLeaving(false);
   }
 
   return (
@@ -30,6 +30,7 @@ export default function StickyNote({ note, isNew, onPlus, onRemove }) {
           {ENERGY.map((word, n) => <i key={word} className={n < note.energy ? 'on' : undefined} />)}
         </span>
       </div>
+      {note.course && note.course.title !== note.topic && <p className="sticky-course">{note.course.title}</p>}
       <p className="sticky-text">{note.text}</p>
       {note.tags.length > 0 && (
         <div className="sticky-tags">
@@ -37,10 +38,10 @@ export default function StickyNote({ note, isNew, onPlus, onRemove }) {
         </div>
       )}
       <div className="sticky-foot">
-        <span className="sticky-who"><b>{note.name}</b> · {timeAgo(note.date)}</span>
+        <span className="sticky-who" title={note.username ? `@${note.username}` : undefined}><b>{note.name}</b> · {timeAgo(note.createdAt)}</span>
         <span className="sticky-actions">
           <button type="button" className="plus" aria-pressed={note.plussed} aria-label={`Plus one this note, ${note.plus} so far`} onClick={onPlus}>+1 <span>{note.plus}</span></button>
-          <button type="button" className="del" aria-label="Remove this note" onClick={remove}>&times;</button>
+          {note.mine && <button type="button" className="del" aria-label="Remove this note" onClick={remove}>&times;</button>}
         </span>
       </div>
     </article>

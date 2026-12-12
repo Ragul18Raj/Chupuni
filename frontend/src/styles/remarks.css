@@ -478,3 +478,132 @@
 @keyframes remarks-reveal { from { clip-path: inset(-20px 100% -20px 0); } to { clip-path: inset(-20px -20px -20px 0); } }
 .remarks-page .meter-fill { animation: remarks-grow 1.1s var(--ease) both; }
 @keyframes remarks-grow { from { width: 0; } }
+
+/* =========================================================
+   7. Course tables, ranking and consistency chart
+   ========================================================= */
+.remarks-page .report-stack { display: grid; gap: 1rem; }
+.remarks-page a.spot { color: inherit; text-decoration: none; }
+.remarks-page code { font-family: var(--mono); }
+
+/* Tables: recessive lines, numbers right-aligned in mono */
+.remarks-page .table-wrap { overflow-x: auto; margin: 0 -.25rem; padding: 0 .25rem; }
+.remarks-page .course-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .88rem; }
+.remarks-page .course-table th, .remarks-page .course-table td { padding: .7rem .6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.remarks-page .course-table thead th { font: 600 .66rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); border-bottom-color: #3a3a3a; white-space: nowrap; }
+.remarks-page .course-table tbody th { font-weight: 400; }
+.remarks-page .course-table .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.remarks-page .course-table tbody tr:hover { background: rgb(243 243 236 / 3%); }
+.remarks-page .course-table tr.is-selected { background: rgb(198 255 0 / 6%); }
+.remarks-page .course-table tr.is-selected th { box-shadow: inset 3px 0 0 var(--lime); }
+.remarks-page .ct-title { display: block; font-weight: 600; color: var(--white); }
+.remarks-page .ct-sub { display: block; font: .7rem var(--mono); color: var(--mut); }
+.remarks-page .num .ct-sub { display: inline; }
+.remarks-page .ct-reg { font-size: .76rem; color: var(--lime); white-space: nowrap; }
+.remarks-page .ct-completion { display: flex; align-items: center; gap: .5rem; margin-bottom: .3rem; }
+.remarks-page .ct-bar { flex: 1; min-width: 60px; height: 6px; border-radius: 99px; background: var(--black-3); overflow: hidden; }
+.remarks-page .ct-bar i { display: block; height: 100%; border-radius: 99px; background: var(--lime); }
+.remarks-page .ct-pct { font: 600 .75rem var(--mono); }
+.remarks-page .ct-read { display: inline; margin-left: .4rem; }
+.remarks-page .ct-rank { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 .3rem; padding: .35rem .6rem; border: 1.5px solid var(--line); border-radius: 10px; background: none; text-align: left; cursor: pointer; }
+.remarks-page .ct-rank:hover { border-color: var(--lime); }
+.remarks-page .ct-rank b { font: 800 1.1rem var(--display); color: var(--lime); }
+.remarks-page .ct-rank span { font: .72rem var(--mono); color: var(--mut); }
+.remarks-page .ct-rank small { grid-column: 1 / -1; font: .66rem var(--mono); color: var(--white); }
+.remarks-page .ct-take { font-size: .8rem; font-weight: 600; color: var(--lime); text-decoration: none; white-space: nowrap; }
+
+/* Leaderboard */
+.remarks-page .leaderboard { scroll-margin-top: 1rem; }
+.remarks-page .lb-select select { max-width: 100%; padding: .45rem .8rem; border: 1.5px solid var(--line); border-radius: 99px; background: var(--black); color: var(--white); font-size: .85rem; cursor: pointer; }
+.remarks-page .lb-select select:focus { border-color: var(--lime); outline: none; }
+.remarks-page .lb-hero { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; margin-bottom: 1rem; padding: 1rem 1.2rem; border-radius: 12px; background: var(--black); border: 1px dashed var(--line); }
+.remarks-page .lb-big { font: 800 3rem/1 var(--display); letter-spacing: -.04em; color: var(--lime); }
+.remarks-page .lb-big small { font-size: 1rem; letter-spacing: 0; color: var(--mut); }
+.remarks-page .lb-top { font: 800 1.35rem var(--display); }
+.remarks-page .lb-hero a { color: var(--lime); }
+.remarks-page .lb-table { min-width: 520px; }
+.remarks-page .lb-rank { width: 3.5rem; font: 600 .9rem var(--mono); }
+.remarks-page .lb-medal { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--lime); color: var(--lime); font-size: .78rem; }
+.remarks-page .lb-medal.m1 { background: var(--lime); color: var(--black); }
+.remarks-page .lb-table tr.is-me { background: rgb(198 255 0 / 10%); }
+.remarks-page .lb-table tr.is-me th { box-shadow: inset 3px 0 0 var(--lime); }
+.remarks-page .lb-you { margin-left: .5rem; padding: .05rem .4rem; border-radius: 99px; background: var(--lime); color: var(--black); font: 600 .62rem var(--mono); vertical-align: middle; text-transform: uppercase; }
+.remarks-page .lb-gap td { padding: .2rem; text-align: center; color: var(--mut); }
+.remarks-page .lb-rule { margin-top: .8rem; }
+
+/* Consistency: tiles, today's progress, heatmap, month bars */
+.remarks-page .consistency { display: grid; gap: 1.2rem; }
+.remarks-page .consistency .box-head { margin-bottom: 0; }
+.remarks-page .consistency-top { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 1rem; align-items: stretch; }
+.remarks-page .streak-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.remarks-page .streak-kpis b small { font: 500 .8rem var(--body); letter-spacing: 0; opacity: .7; }
+.remarks-page .today { padding: .9rem 1rem; border: 1.5px solid var(--line); border-radius: 12px; background: var(--black); }
+.remarks-page .today .label { margin-bottom: .3rem; }
+.remarks-page .today-num { font: .85rem var(--mono); color: var(--mut); }
+.remarks-page .today-num b { font: 800 1.7rem var(--display); color: var(--white); }
+.remarks-page .today-bar { height: 8px; margin: .5rem 0; border-radius: 99px; background: var(--black-3); overflow: hidden; }
+.remarks-page .today-bar i { display: block; height: 100%; border-radius: 99px; background: var(--lime); transition: width .5s var(--ease); }
+
+.remarks-page .heatmap-wrap { display: grid; gap: .6rem; }
+.remarks-page .heatmap-scroll { overflow-x: auto; padding: 4px 2px 6px; }
+.remarks-page .heatmap {
+  --cell: 12px; --gap: 3px;
+  display: grid;
+  grid-template-columns: 2.2rem auto;
+  grid-template-areas: ". months" "days grid";
+  gap: 4px 6px;
+  width: max-content;
+}
+.remarks-page .heatmap-months { grid-area: months; display: grid; grid-template-columns: repeat(var(--weeks), var(--cell)); column-gap: var(--gap); font: .66rem var(--mono); color: var(--mut); }
+.remarks-page .heatmap-months span { white-space: nowrap; }
+.remarks-page .heatmap-days { grid-area: days; display: grid; grid-template-rows: repeat(7, var(--cell)); row-gap: var(--gap); font: .62rem/12px var(--mono); color: var(--mut); }
+.remarks-page .heatmap-grid { grid-area: grid; display: grid; grid-template-rows: repeat(7, var(--cell)); grid-auto-flow: column; grid-auto-columns: var(--cell); gap: var(--gap); border-radius: 4px; }
+.remarks-page .heatmap-grid:focus-visible { outline-offset: 4px; }
+.remarks-page .hm-cell { display: block; width: var(--cell, 12px); height: var(--cell, 12px); border-radius: 3px; background: var(--black-3); cursor: pointer; }
+.remarks-page .hm-cell.b1 { background: rgb(198 255 0 / 22%); }
+.remarks-page .hm-cell.b2 { background: rgb(198 255 0 / 42%); }
+.remarks-page .hm-cell.b3 { background: rgb(198 255 0 / 66%); }
+.remarks-page .hm-cell.b4 { background: var(--lime); }
+.remarks-page .hm-cell.is-active { outline: 2px solid var(--white); outline-offset: 1px; }
+.remarks-page .heatmap-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; }
+.remarks-page .heatmap-readout { min-height: 1.4em; font: .78rem var(--mono); color: var(--white); }
+.remarks-page .heatmap-legend { display: flex; align-items: center; gap: 4px; font: .68rem var(--mono); color: var(--mut); }
+.remarks-page .heatmap-legend .hm-cell { cursor: default; }
+.remarks-page .heatmap-legend span { margin: 0 .3rem; }
+
+.remarks-page .month-head { margin-top: .4rem; }
+.remarks-page .month-bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; height: 170px; }
+.remarks-page .month-bar { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: .3rem; min-width: 0; padding: 0 2px; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+.remarks-page .month-bar:hover, .remarks-page .month-bar.is-active { background: rgb(243 243 236 / 4%); }
+.remarks-page .mb-value { font: 600 .72rem var(--mono); color: var(--white); }
+.remarks-page .mb-track { display: flex; align-items: flex-end; width: min(28px, 100%); height: 100%; border-bottom: 1px solid #3a3a3a; }
+.remarks-page .mb-track i { display: block; width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--lime); transition: height .5s var(--ease); }
+.remarks-page .month-bar.is-active .mb-track i { background: var(--white); }
+.remarks-page .mb-label { font: .66rem var(--mono); color: var(--mut); }
+.remarks-page .month-table summary { font: .78rem var(--mono); color: var(--mut); cursor: pointer; }
+.remarks-page .month-table summary:hover { color: var(--white); }
+.remarks-page .month-table .course-table { min-width: 420px; margin-top: .6rem; }
+
+/* Compose form additions */
+.remarks-page .remark-select { width: 100%; padding: .65rem .8rem; border: 1.5px solid var(--line); border-radius: 10px; background: var(--black); color: var(--white); }
+.remarks-page .remark-select:focus { border-color: var(--lime); outline: none; }
+.remarks-page .remark-as { color: var(--mut); font-size: .88rem; }
+.remarks-page .remark-as b { color: var(--white); }
+.remarks-page .remark-as span { font: .78rem var(--mono); }
+.remarks-page .btn:disabled { opacity: .6; cursor: wait; transform: none; box-shadow: none; }
+.remarks-page a.btn { text-decoration: none; }
+.remarks-page .sticky-course { margin: .2rem 0 -.2rem; font: 600 .68rem var(--mono); letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+
+@media (max-width: 900px) {
+  .remarks-page .consistency-top { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .remarks-page .streak-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .remarks-page .month-bars { height: 140px; }
+  .remarks-page .mb-value { font-size: .6rem; }
+}
+
+/* Grid children may shrink below their content, so wide tables scroll inside
+   .table-wrap instead of stretching the page on phones */
+.remarks-page .remarks > *, .remarks-page .report-stack > *, .remarks-page .consistency > *,
+.remarks-page .report-grid > *, .remarks-page .consistency-top > *, .remarks-page .report-body > * { min-width: 0; }

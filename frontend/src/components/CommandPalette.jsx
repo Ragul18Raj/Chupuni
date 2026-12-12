@@ -1,34 +1,43 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { COURSES } from '../data/courses.js';
 import { SECTIONS } from '../data/sections.jsx';
-import { NOTES } from '../data/study.js';
-import { TOPIC_NAME } from '../lib/report.js';
+import { api } from '../lib/api.js';
 import Modal from './Modal.jsx';
 import '../styles/palette.css';
 
-const link = (path, name, value) => `${path}?${new URLSearchParams({ [name]: value })}`;
+const link = (path, params) => `${path}?${new URLSearchParams(params)}`;
+const SECTION_ITEMS = SECTIONS.map(s => ({ kind: 'Section', label: s.title, extra: s.desc, to: `/${s.id}` }));
 
-const ITEMS = [
-  ...SECTIONS.map(s => ({ kind: 'Section', label: s.title, extra: s.desc, to: `/${s.id}` })),
-  ...COURSES.map(c => ({ kind: 'Course', label: c.title, extra: c.keywords, to: link('/courses', 'q', c.title) })),
-  ...NOTES.map(n => ({ kind: 'Note', label: n.concept, extra: `${TOPIC_NAME[n.topic]} ${n.tip}`, to: link('/study', 'concept', n.concept) })),
-];
-
-/* Matches in the name come before matches in the description */
-function search(query) {
-  const q = query.trim().toLowerCase();
-  if (!q) return ITEMS.slice(0, SECTIONS.length + COURSES.length);
-  const inName = ITEMS.filter(i => i.label.toLowerCase().includes(q));
-  const inText = ITEMS.filter(i => !inName.includes(i) && i.extra.toLowerCase().includes(q));
-  return [...inName, ...inText].slice(0, 12);
-}
-
+/* Sections are matched here; courses and the study materials of the
+   learner's registered courses come from the server (/api/search). */
 export default function CommandPalette({ onClose }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState(0);
-  const results = search(query);
+  const [found, setFound] = useState({ query: '', items: [] });
+  const q = query.trim();
+
+  useEffect(() => {
+    if (!q) return;
+    const controller = new AbortController();
+    const id = setTimeout(() => {
+      api(`/search?${new URLSearchParams({ q })}`, { signal: controller.signal }).then(({ courses, materials }) => {
+        setFound({
+          query: q,
+          items: [
+            ...courses.map(c => ({ kind: c.department, label: c.title, to: link('/courses', { course: c.slug }) })),
+            ...materials.map(m => ({ kind: 'Material', label: `${m.title} · ${m.course.title}`, to: link('/study', { course: m.course.slug, material: m.id }) })),
+          ],
+        });
+      }, () => {});
+    }, 200);
+    return () => { clearTimeout(id); controller.abort(); };
+  }, [q]);
+
+  const lower = q.toLowerCase();
+  const sections = SECTION_ITEMS.filter(s => !q || `${s.label} ${s.extra}`.toLowerCase().includes(lower));
+  const results = [...sections, ...(q && found.query === q ? found.items : [])];
+  const searching = q && found.query !== q;
 
   function open(item) {
     onClose();
@@ -56,8 +65,8 @@ export default function CommandPalette({ onClose }) {
           aria-expanded="true"
           aria-controls="palette-list"
           aria-activedescendant={results[index] ? `palette-${index}` : undefined}
-          aria-label="Search sections, courses and notes"
-          placeholder="Search sections, courses and notes…"
+          aria-label="Search sections, courses and study materials"
+          placeholder="Search courses, materials, sections…"
           autoComplete="off"
           value={query}
           onChange={event => { setQuery(event.target.value); setIndex(0); }}
@@ -78,7 +87,8 @@ export default function CommandPalette({ onClose }) {
             </li>
           ))}
         </ul>
-        {results.length === 0 && <p className="palette-none">Nothing matches “{query}”.</p>}
+        {searching && <p className="palette-none">Searching…</p>}
+        {!searching && results.length === 0 && <p className="palette-none">Nothing matches “{query}”.</p>}
         <p className="palette-keys"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open <kbd>Esc</kbd> close</p>
       </div>
     </Modal>

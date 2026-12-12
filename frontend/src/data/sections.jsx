@@ -4,17 +4,17 @@ import { lazy } from 'react';
    To add a section: create its page, then add one entry here. */
 export const SECTIONS = [
   {
-    id: 'courses', num: '01', title: 'Courses', desc: 'Structured lessons, beginner to advanced',
+    id: 'courses', num: '01', title: 'Courses', desc: '86 courses across 8 departments',
     icon: <path d="M4 5h16v11H4zM2 19h20" />,
     Page: lazy(() => import('../pages/courses/CoursesPage.jsx')),
   },
   {
-    id: 'study', num: '02', title: 'Study Material', desc: 'Notes, cheat sheets and flashcards',
+    id: 'study', num: '02', title: 'Study Material', desc: 'Read the materials of your courses',
     icon: <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7" />,
     Page: lazy(() => import('../pages/study/StudyPage.jsx')),
   },
   {
-    id: 'quiz', num: '03', title: 'Quiz', desc: 'Test what you have learned',
+    id: 'quiz', num: '03', title: 'Quiz', desc: 'Timed quizzes, marked and ranked',
     icon: (
       <>
         <circle cx="12" cy="12" r="9" />
@@ -24,7 +24,7 @@ export const SECTIONS = [
     Page: lazy(() => import('../pages/quiz/QuizPage.jsx')),
   },
   {
-    id: 'remarks', num: '04', title: 'Remarks', desc: 'Feedback, progress and comments',
+    id: 'remarks', num: '04', title: 'Remarks', desc: 'Marks, ranks, consistency, feedback',
     icon: <path d="M4 5h16v11H9l-5 4z" />,
     Page: lazy(() => import('../pages/remarks/RemarksPage.jsx')),
   },

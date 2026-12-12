@@ -1,12 +1,6 @@
-import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useToast } from '../../context/contexts.js';
-import { tipFor } from '../../data/study.js';
-import { useStore } from '../../hooks/useStore.js';
 import { useTypewriter } from '../../hooks/useTypewriter.js';
-import { buildReport } from '../../lib/report.js';
-import { KEYS } from '../../lib/storage.js';
-import ScoreTrail from './ScoreTrail.jsx';
+import { hoursMinutes } from '../../lib/utils.js';
 
 function TrainerNote({ text }) {
   const typed = useTypewriter(text);
@@ -21,104 +15,43 @@ function TrainerNote({ text }) {
   );
 }
 
-function WeakSpots({ spots }) {
-  const [openTag, setOpenTag] = useState(null);
-  if (!spots.length) {
-    return <p className="spots-none">No weak spots yet — clean sheet. Try a longer round to really test it.</p>;
+/* Up to three sentences written from the numbers */
+export function trainerNote({ summary, courses }, consistency) {
+  const lines = [];
+  const tried = courses.filter(c => c.best).sort((a, b) => b.best.percentage - a.best.percentage);
+  const ranked = courses.filter(c => c.rank).sort((a, b) => a.rank.rank - b.rank.rank);
+  const unread = courses.filter(c => c.materialsDone < c.materialsTotal).sort((a, b) => a.completion - b.completion);
+
+  if (!tried.length) lines.push('No quizzes yet. Finish a few study materials, then take a quiz to get your first marks and rank.');
+  else {
+    lines.push(`Strongest in ${tried[0].course.title} (best ${tried[0].best.percentage}%).`);
+    if (ranked[0]?.rank.rank === 1) lines.push(`You are ranked #1 in ${ranked[0].course.title}. Defend it.`);
+    else if (ranked[0]) lines.push(`Best rank: #${ranked[0].rank.rank} of ${ranked[0].rank.total} in ${ranked[0].course.title}.`);
+    const low = tried.at(-1);
+    if (tried.length > 1 && low.best.percentage < 60) lines.push(`${low.course.title} is below the pass mark (${low.best.percentage}%). Reread it and try again.`);
   }
-  return (
-    <>
-      <div className="spots">
-        {spots.map(({ tag, count }) => (
-          <button
-            key={tag} className="spot" type="button"
-            aria-pressed={tag === openTag} onClick={() => setOpenTag(tag === openTag ? null : tag)}
-          >
-            <span>{tag}</span><b>×{count}</b>
-          </button>
-        ))}
-      </div>
-      {spots.some(s => s.tag === openTag) && (
-        <p className="spot-tip" key={openTag}>
-          <b>{openTag}:</b> {tipFor(openTag)}{' '}
-          <Link to={`/study?${new URLSearchParams({ concept: openTag })}`}>Open the note →</Link>
-        </p>
-      )}
-    </>
-  );
+  if (lines.length < 3 && unread[0]) lines.push(`${unread[0].course.title} has ${unread[0].materialsTotal - unread[0].materialsDone} materials left to read.`);
+  if (consistency && lines.length < 3) {
+    const { current } = consistency.streak;
+    lines.push(current > 1
+      ? `${current} consistent days in a row. Keep the streak alive today.`
+      : `Aim for one hour of learning a day; ${consistency.totals.todayMinutes} minutes so far today.`);
+  }
+  if (summary.enrolled === 0) return 'Register for a course to start. Everything on this page fills in as you learn.';
+  return lines.slice(0, 3).join(' ');
 }
 
-function Report({ report, history, onReset }) {
+export default function ReportCard({ progress, consistency }) {
+  const { summary } = progress;
+  const grade = summary.grade ?? '–';
   const kpis = [
-    { value: history.length, name: 'Rounds played' },
-    { value: `${report.avg}%`, name: 'Average' },
-    { value: `${report.best}%`, name: 'Best round', lime: true },
-    { value: report.bestStreak, name: 'Best streak' },
-    { value: report.answered, name: 'Questions' },
+    { value: summary.enrolled, name: 'Courses enrolled' },
+    { value: summary.completed, name: 'Completed' },
+    { value: summary.attempts, name: 'Quiz attempts' },
+    { value: summary.averageBest == null ? '–' : `${summary.averageBest}%`, name: 'Average best', lime: true },
+    { value: consistency ? hoursMinutes(consistency.totals.minutes) : '–', name: 'Learning time · 12 mo' },
   ];
-
-  return (
-    <div className="report-body">
-      <TrainerNote key={report.note} text={report.note} />
-
-      <ul className="kpis">
-        {kpis.map(k => <li key={k.name} className={`kpi${k.lime ? ' is-lime' : ''}`}><b>{k.value}</b><span>{k.name}</span></li>)}
-      </ul>
-
-      <div className="report-grid">
-        <div className="panel-box">
-          <div className="box-head">
-            <p className="label">By topic</p>
-            <p className="box-sub">accuracy across all rounds</p>
-          </div>
-          <ul className="meters">
-            {report.topics.map(t => (
-              <li key={t.id} className={`meter${t.total === 0 ? ' is-none' : ''}${t.total > 0 && t.pct < 50 ? ' is-low' : ''}`}>
-                <div className="meter-top">
-                  <span className="meter-name">{t.name}</span>
-                  <span className="meter-val">{t.total ? <>{t.pct}%<small>{t.right}/{t.total}</small></> : 'not tried'}</span>
-                </div>
-                <div className="meter-bar"><span className="meter-fill" style={{ width: `${t.pct}%` }} /></div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="panel-box">
-          <div className="box-head">
-            <p className="label">Score trail</p>
-            <p className="box-sub">last 10 rounds &middot; dashed line = 70% target</p>
-          </div>
-          <ScoreTrail key={history.length} runs={history.slice(-10)} firstNumber={Math.max(1, history.length - 9)} />
-        </div>
-      </div>
-
-      <div className="panel-box">
-        <div className="box-head">
-          <p className="label">Weak spots</p>
-          <p className="box-sub">concepts you missed most &mdash; tap one for a quick tip</p>
-        </div>
-        <WeakSpots spots={report.spots} />
-      </div>
-
-      <div className="report-foot">
-        <button className="link-btn" type="button" onClick={onReset}>Reset my quiz history</button>
-      </div>
-    </div>
-  );
-}
-
-export default function ReportCard() {
-  const toast = useToast();
-  const [history, setHistory] = useStore(KEYS.history);
-  const report = useMemo(() => (history.length ? buildReport(history) : null), [history]);
-  const grade = report?.grade ?? '–';
-
-  function reset() {
-    if (!window.confirm("Reset all your saved quiz results on this device? This can't be undone.")) return;
-    setHistory(null);
-    toast('Quiz history cleared.');
-  }
+  const note = trainerNote(progress, consistency);
 
   return (
     <section className="report" aria-labelledby="report-title">
@@ -126,22 +59,29 @@ export default function ReportCard() {
         <div>
           <p className="eyebrow">&gt; progress.log</p>
           <h2 id="report-title">Your report <span className="hl">card.</span></h2>
-          <p className="lead">Built from your quiz rounds on this device. The more you play, the sharper it gets.</p>
+          <p className="lead">Marks, completion, course rankings and learning consistency, all saved on the server.</p>
         </div>
         <div
-          key={grade} className={`stamp ${report ? 'is-stamped' : 'is-empty'}`}
-          role="img" aria-label={`Overall grade: ${report ? grade : 'none yet'}`}
+          key={grade} className={`stamp ${summary.grade ? 'is-stamped' : 'is-empty'}`}
+          role="img" aria-label={`Overall grade: ${summary.grade ?? 'none yet'}`}
         >
           <span className="stamp-grade">{grade}</span>
           <span className="stamp-text">overall</span>
         </div>
       </div>
 
-      {report ? <Report report={report} history={history} onReset={reset} /> : (
+      {summary.enrolled === 0 ? (
         <div className="empty">
           <p className="empty-big">Nothing to grade yet.</p>
-          <p>Play one quiz round and this page fills itself in — scores, strong topics, weak spots and a trainer&apos;s note.</p>
-          <Link className="btn btn-primary" to="/quiz">Take a quiz <span aria-hidden="true">&rarr;</span></Link>
+          <p>Register for a course, read its materials and take its quiz. This page fills itself in.</p>
+          <Link className="btn btn-primary" to="/courses">Browse courses <span aria-hidden="true">&rarr;</span></Link>
+        </div>
+      ) : (
+        <div className="report-body">
+          <TrainerNote key={note} text={note} />
+          <ul className="kpis">
+            {kpis.map(k => <li key={k.name} className={`kpi${k.lime ? ' is-lime' : ''}`}><b>{k.value}</b><span>{k.name}</span></li>)}
+          </ul>
         </div>
       )}
     </section>

@@ -227,3 +227,23 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .topbar *, .app-toast { transition-duration: .01ms !important; animation: none !important; }
 }
+
+/* 5. Shared platform bits: loading / error messages, log-in gate, level badges */
+.state-note { padding: 2.5rem 1rem; text-align: center; font: .85rem var(--font-mono); color: var(--on-dark-mut); }
+.state-box { display: grid; justify-items: center; gap: .8rem; margin: 1.5rem auto; max-width: 520px; padding: 1.5rem; border: 1.5px dashed var(--line); border-radius: 14px; text-align: center; color: var(--on-dark-mut); }
+.state-box.is-error { border-color: #ff8a65; color: #ffd2c4; }
+.state-box button { padding: .55rem 1rem; border: 0; border-radius: 8px; background: var(--lime); color: var(--ink); font-weight: 600; cursor: pointer; }
+
+.gate { display: grid; justify-items: center; align-content: center; gap: .7rem; min-height: 55vh; padding: 2rem 1rem; text-align: center; color: var(--on-dark-mut); }
+.gate h2 { font: 800 clamp(1.6rem, 3.5vw, 2.3rem)/1.1 var(--font-display); letter-spacing: -.03em; color: var(--on-dark); }
+.gate p { max-width: 46ch; }
+.gate-lock { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: var(--lime); color: var(--ink); font-size: 2rem; transform: rotate(-6deg); box-shadow: 4px 4px 0 var(--on-dark); }
+.gate-button { margin-top: .6rem; padding: .8rem 1.3rem; border-radius: 10px; background: var(--lime); color: var(--ink); font-weight: 700; text-decoration: none; }
+.gate-button:hover { background: var(--on-dark); }
+
+/* Completion levels: one hue (lime) that fills in as the level rises */
+.level-badge { display: inline-block; padding: .18rem .55rem; border: 1px solid var(--line); border-radius: 99px; font: 600 .68rem/1.4 var(--font-mono); letter-spacing: .04em; white-space: nowrap; color: var(--on-dark-mut); }
+.level-badge.level-beginner { border-color: rgb(198 255 0 / 35%); color: #dfff8a; }
+.level-badge.level-intermediate { border-color: rgb(198 255 0 / 60%); color: var(--lime); background: rgb(198 255 0 / 8%); }
+.level-badge.level-advanced { border-color: var(--lime); color: var(--lime); background: rgb(198 255 0 / 18%); }
+.level-badge.level-completed { border-color: var(--lime); color: var(--ink); background: var(--lime); }

@@ -1,46 +1,47 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ChoiceGroup from '../../components/ChoiceGroup.jsx';
-import { TOPICS } from '../../data/topics.js';
+import { useApi } from '../../hooks/useApi.js';
 import { useCountUp } from '../../hooks/useCountUp.js';
-import { summarise } from '../../lib/quizRound.js';
+import { clock } from '../../lib/utils.js';
 import ReviewItem from './ReviewItem.jsx';
 
 const RING = 2 * Math.PI * 52; // length of the score circle
-const RANKS = [
-  { min: 90, title: ['Senior dev', 'energy.'], eyebrow: '> exit code 0 — flawless' },
-  { min: 75, title: ['Ship', 'it.'], eyebrow: '> build passed' },
-  { min: 50, title: ['Works on my', 'machine.'], eyebrow: '> build passed, with warnings' },
-  { min: 25, title: ['Needs a', 'refactor.'], eyebrow: '> 3 tests failing' },
-  { min: 0, title: ['404: score', 'not found.'], eyebrow: '> exit code 1 — try again' },
+const VERDICTS = [
+  { min: 90, title: ['Top of the', 'class.'], eyebrow: '> passed — outstanding' },
+  { min: 75, title: ['Nicely', 'done.'], eyebrow: '> passed' },
+  { min: 60, title: ['You', 'passed.'], eyebrow: '> passed — just' },
+  { min: 30, title: ['Not there', 'yet.'], eyebrow: '> below the 60% pass mark' },
+  { min: 0, title: ['Back to the', 'notes.'], eyebrow: '> below the 60% pass mark' },
 ];
-const FILTERS = [{ value: 'all', label: 'All' }, { value: 'wrong', label: 'Missed' }, { value: 'right', label: 'Nailed' }];
+const FILTERS = [{ value: 'all', label: 'All' }, { value: 'wrong', label: 'Missed' }, { value: 'right', label: 'Correct' }];
 
-export default function ResultScreen({ round, onRetry, onNewTopic, onCelebrate }) {
-  const { total, score, pct, avgTime, lifelines } = summarise(round);
-  const shownPct = useCountUp(pct);
+export default function ResultScreen({ result, onRetry, onChoose, onCelebrate, busy }) {
+  const shownPct = useCountUp(result.percentage);
   const [filter, setFilter] = useState('all');
   const ringRef = useRef(null);
-  const rank = RANKS.find(r => pct >= r.min);
+  const verdict = VERDICTS.find(v => result.percentage >= v.min);
+  const board = useApi(`/courses/${result.course.slug}/leaderboard`);
+  const me = board.data?.me;
 
   const celebrate = useEffectEvent(() => onCelebrate(ringRef.current));
   useEffect(() => {
-    if (pct < 75) return;
+    if (result.percentage < 75) return;
     const id = setTimeout(() => celebrate(), 900);
     return () => clearTimeout(id);
-  }, [pct]);
+  }, [result.percentage]);
 
   const stats = [
-    { value: score, name: 'Correct' },
-    { value: total - score, name: 'Missed' },
-    { value: round.points, name: 'Points', lime: true },
-    { value: round.bestStreak, name: 'Best streak' },
-    { value: `${avgTime.toFixed(1)}s`, name: 'Avg time' },
-    { value: `${lifelines}/2`, name: 'Lifelines' },
+    { value: `${result.marks}/${result.totalMarks}`, name: 'Marks' },
+    { value: clock(result.timeTakenSec), name: 'Time taken' },
+    { value: result.totalMarks - result.marks, name: 'Missed' },
+    { value: me ? `#${me.rank}` : '–', name: me ? `Rank of ${board.data.totalRanked}` : 'Rank', lime: true },
+    { value: me ? `Top ${me.percentile}%` : '–', name: 'Percentile' },
+    { value: me ? `${me.percentage}%` : '–', name: 'Your best' },
   ];
-  const reviewed = round.results
-    .map((result, n) => ({ ...result, number: n + 1 }))
-    .filter(r => filter === 'all' || r.right === (filter === 'right'));
+  const reviewed = result.review
+    .map((item, n) => ({ ...item, number: n + 1 }))
+    .filter(r => filter === 'all' || r.correct === (filter === 'right'));
 
   return (
     <section className="screen screen-result is-active" aria-labelledby="result-title">
@@ -53,16 +54,16 @@ export default function ResultScreen({ round, onRetry, onNewTopic, onCelebrate }
           <p className="score-num"><span>{Math.round(shownPct)}</span><small>%</small></p>
         </div>
         <div className="result-text">
-          <p className="eyebrow">{rank.eyebrow}</p>
-          <h2 id="result-title">{rank.title[0]} <span className="hl">{rank.title[1]}</span></h2>
+          <p className="eyebrow">{verdict.eyebrow}</p>
+          <h2 id="result-title">{verdict.title[0]} <span className="hl">{verdict.title[1]}</span></h2>
           <p className="lead">
-            You got {score} of {total} right in {TOPICS[round.topic].name}
-            {round.bestStreak > 1 && `, with a best streak of ${round.bestStreak}`}.
+            {result.marks} of {result.totalMarks} marks in {result.course.title}, in {clock(result.timeTakenSec)}.
+            Saved under register ID <code className="result-reg">{result.registerId}</code>.
           </p>
           <div className="result-actions">
-            <button className="btn btn-primary" type="button" onClick={onRetry}>Run it back <span aria-hidden="true">↻</span></button>
-            <button className="btn btn-ghost" type="button" onClick={onNewTopic}>New topic</button>
-            <Link className="btn btn-ghost" to="/remarks">See my remarks <span aria-hidden="true">→</span></Link>
+            <button className="btn btn-primary" type="button" disabled={busy} onClick={onRetry}>Try again <span aria-hidden="true">↻</span></button>
+            <button className="btn btn-ghost" type="button" onClick={onChoose}>Another course</button>
+            <Link className="btn btn-ghost" to={`/remarks?course=${result.course.slug}`}>Ranking &amp; remarks <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </div>
@@ -77,9 +78,9 @@ export default function ResultScreen({ round, onRetry, onNewTopic, onCelebrate }
           <ChoiceGroup className="segmented segmented-sm" aria-label="Filter review" options={FILTERS} value={filter} onChange={setFilter} />
         </div>
         <ol className="review-list">
-          {reviewed.map(r => <ReviewItem key={r.number} result={r} />)}
+          {reviewed.map(r => <ReviewItem key={r.id} item={r} courseSlug={result.course.slug} />)}
         </ol>
-        {reviewed.length === 0 && <p className="lead">Nothing here this round.</p>}
+        {reviewed.length === 0 && <p className="lead">Nothing here this time.</p>}
       </div>
     </section>
   );

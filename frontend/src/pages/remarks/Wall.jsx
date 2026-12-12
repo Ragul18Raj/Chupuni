@@ -1,27 +1,48 @@
 import { useState } from 'react';
 import ChoiceGroup from '../../components/ChoiceGroup.jsx';
-import { useStore } from '../../hooks/useStore.js';
-import { KEYS } from '../../lib/storage.js';
+import { useToast } from '../../context/contexts.js';
+import { api } from '../../lib/api.js';
 import { TOPICS } from './options.js';
 import StickyNote from './StickyNote.jsx';
 
-const FILTERS = ['All', ...TOPICS].map(t => ({ value: t, label: t === 'JavaScript' ? 'JS' : t }));
-const byNewest = (a, b) => new Date(b.date) - new Date(a.date);
+const FILTERS = ['All', 'Mine', ...TOPICS].map(t => ({ value: t, label: t }));
+const byNewest = (a, b) => new Date(b.createdAt) - new Date(a.createdAt);
 const SORTS = {
   new: { label: 'Newest first', compare: byNewest },
   top: { label: 'Most +1', compare: (a, b) => b.plus - a.plus || byNewest(a, b) },
   energy: { label: 'Highest energy', compare: (a, b) => b.energy - a.energy || byNewest(a, b) },
 };
 
-export default function Wall({ newId }) {
-  const [notes, setNotes] = useStore(KEYS.remarks);
+/* Everyone's remarks. notes and setNotes come from the page, so a note
+   pinned with the form shows up here straight away. */
+export default function Wall({ notes, setNotes, newId }) {
+  const toast = useToast();
   const [filter, setFilter] = useState('All');
   const [sort, setSort] = useState('new');
-  const shown = notes.filter(n => filter === 'All' || n.topic === filter).sort(SORTS[sort].compare);
+  const shown = notes
+    .filter(n => filter === 'All' || (filter === 'Mine' ? n.mine : n.topic === filter))
+    .sort(SORTS[sort].compare);
 
-  const togglePlus = id => setNotes(list => list.map(n => (n.id !== id ? n : {
-    ...n, plussed: !n.plussed, plus: Math.max(0, n.plus + (n.plussed ? -1 : 1)),
-  })));
+  const replace = remark => setNotes(d => ({ ...d, remarks: d.remarks.map(n => (n.id === remark.id ? remark : n)) }));
+
+  async function togglePlus(note) {
+    try {
+      replace((await api(`/remarks/${note.id}/plus`, { method: 'POST' })).remark);
+    } catch (error) {
+      toast(error.message);
+    }
+  }
+
+  async function remove(note) {
+    try {
+      await api(`/remarks/${note.id}`, { method: 'DELETE' });
+      setTimeout(() => setNotes(d => ({ ...d, remarks: d.remarks.filter(n => n.id !== note.id) })), 340); // let it fall off first
+      return true;
+    } catch (error) {
+      toast(error.message);
+      return false;
+    }
+  }
 
   return (
     <section className="wall-section" aria-labelledby="wall-title">
@@ -49,15 +70,15 @@ export default function Wall({ newId }) {
           {shown.map(note => (
             <StickyNote
               key={note.id} note={note} isNew={note.id === newId}
-              onPlus={() => togglePlus(note.id)}
-              onRemove={() => setNotes(list => list.filter(n => n.id !== note.id))}
+              onPlus={() => togglePlus(note)}
+              onRemove={() => remove(note)}
             />
           ))}
         </div>
       ) : (
         <div className="wall-empty">
           <p>{notes.length ? 'Nothing under this filter.' : 'The wall is empty.'}</p>
-          <span>{notes.length ? 'Try another topic.' : 'Be the first to pin something up there.'}</span>
+          <span>{notes.length ? 'Try another filter.' : 'Be the first to pin something up there.'}</span>
         </div>
       )}
     </section>

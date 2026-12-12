@@ -1,44 +1,44 @@
-import { useMemo } from 'react';
-import { useStore } from '../hooks/useStore.js';
-import { hashPassword, normaliseEmail } from '../lib/accounts.js';
-import { KEYS } from '../lib/storage.js';
+import { useEffect, useMemo, useState } from 'react';
+import { api, invalidate, onSessionEnded } from '../lib/api.js';
 import { AuthContext } from './contexts.js';
 
-const CANT_SAVE = 'Couldn’t save your account. Browser storage is blocked or full.';
-
-/* Knows who is logged in and shares it with the whole app.
-   register and login throw an Error with a readable message when they fail. */
+/* Knows who is logged in and shares it with the whole app. The session is an
+   httpOnly cookie set by the server; on start-up /auth/me says whose it is.
+   register and login throw the server's ApiError when they fail. */
 export function AuthProvider({ children }) {
-  const [accounts, setAccounts] = useStore(KEYS.accounts);
-  const [session, setSession] = useStore(KEYS.session, null);
+  const [user, setUser] = useState(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    api('/auth/me')
+      .then(data => { if (live) setUser(data.user); })
+      .catch(() => { if (live) setUser(null); })
+      .finally(() => { if (live) setReady(true); });
+    const stop = onSessionEnded(() => setUser(null));
+    return () => { live = false; stop(); };
+  }, []);
 
   const value = useMemo(() => {
-    const find = email => accounts.find(a => a.email === normaliseEmail(email));
-    const account = session ? find(session.email) : undefined;
-
-    async function register({ name, email, password }) {
-      if (find(email)) throw new Error('That email already has an account here. Log in instead.');
-      const user = { name: name.trim(), email: normaliseEmail(email) };
-      const saved = { ...user, ...(await hashPassword(password)) };
-      if (!setAccounts(list => [...list, saved]) || !setSession({ email: user.email })) throw new Error(CANT_SAVE);
-      return user;
-    }
-
-    async function login({ email, password }) {
-      const found = find(email);
-      const attempt = found && await hashPassword(password, found.salt);
-      if (!found || attempt.hash !== found.hash) throw new Error('Email or password is not right.');
-      if (!setSession({ email: found.email })) throw new Error(CANT_SAVE);
-      return { name: found.name, email: found.email };
-    }
-
-    return {
-      user: account ? { name: account.name, email: account.email } : null,
-      register,
-      login,
-      logout: () => setSession(null),
+    const signIn = data => {
+      setUser(data.user);
+      invalidate();
+      return data.user;
     };
-  }, [accounts, session, setAccounts, setSession]);
+    return {
+      user,
+      ready,
+      register: async ({ name, username, email, password }) =>
+        signIn(await api('/auth/register', { method: 'POST', body: { name, username, email, password } })),
+      login: async ({ identifier, password }) =>
+        signIn(await api('/auth/login', { method: 'POST', body: { identifier, password } })),
+      logout: async () => {
+        await api('/auth/logout', { method: 'POST' }).catch(() => {});
+        setUser(null);
+        invalidate();
+      },
+    };
+  }, [user, ready]);
 
   return <AuthContext value={value}>{children}</AuthContext>;
 }

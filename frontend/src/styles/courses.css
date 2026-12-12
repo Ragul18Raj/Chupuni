@@ -335,3 +335,94 @@
 .course-page .text-link { padding: 0; border: 0; background: none; cursor: pointer; }
 .course-page .enrolled-badge { color: #c6ff00; font-size: 12px; font-weight: 700; }
 .course-page .enrollment-form .field-name i { font-style: normal; }
+
+/* ===== Course learning platform additions ===== */
+.course-page .course-card { display: flex; flex-direction: column; }
+.course-page .course-card-body { display: flex; flex: 1; flex-direction: column; }
+.course-page .course-card p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.course-page .card-footer { margin-top: auto; }
+.course-page .course-card .card-footer { margin-top: 12px; }
+.course-page .course-card.is-registered { border-color: rgb(198 255 0 / 45%); }
+.course-page .course-meta .rating { font-family: "JetBrains Mono", Consolas, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .5px; }
+.course-page .art-title { max-width: 70%; font-size: 14px; }
+.course-page .button-ghost { background: transparent; border-color: var(--border); color: var(--ink); }
+.course-page .button-ghost:hover { border-color: #c6ff00; color: #c6ff00; }
+.course-page .button:disabled { opacity: .6; cursor: wait; transform: none; }
+.course-page a.button { text-decoration: none; }
+
+/* Register ID chip */
+.course-page .register-id { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 4px; }
+.course-page .register-id-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.course-page .register-id code { padding: 4px 8px; border: 1px dashed #c6ff00; border-radius: 6px; color: #c6ff00; font: 600 13px "JetBrains Mono", Consolas, monospace; letter-spacing: .5px; }
+.course-page .register-id button { padding: 3px 9px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--ink); font-size: 11px; cursor: pointer; }
+.course-page .register-id button:hover { border-color: #c6ff00; color: #c6ff00; }
+.course-page .register-id-date { flex-basis: 100%; color: var(--muted); font-size: 11px; }
+.course-page .form-success .register-id { justify-content: center; margin-bottom: 16px; }
+
+/* Course pop-up */
+.course-page .course-modal { width: min(520px, 100%); }
+.course-page .course-modal .modal-heading > p:last-child { font-size: 13px; line-height: 1.6; }
+.course-page .course-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.course-page .course-facts div { padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; }
+.course-page .course-facts dt { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+.course-page .course-facts dd { margin: 2px 0 0; font-size: 13px; font-weight: 600; }
+.course-page .course-keywords { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.course-page .course-keywords span { color: var(--muted); font: 11px "JetBrains Mono", Consolas, monospace; }
+.course-page .course-register { display: grid; gap: 10px; }
+.course-page .course-register .form-note { margin: 0; }
+.course-page .form-error { margin: 0; color: #ff8f70; font-size: 12px; text-align: center; }
+.course-page .form-success { padding: 8px 0 0; }
+.course-page .course-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* Department drawings */
+.course-page .art-ds { background: linear-gradient(135deg, #d8ff4d, #c6ff00 55%, #9fdc00); }
+.course-page .art-ds .art-title, .course-page .art-ds .art-stamp,
+.course-page .art-cse .art-title, .course-page .art-cse .art-stamp,
+.course-page .art-mech .art-title, .course-page .art-mech .art-stamp,
+.course-page .art-civil .art-title, .course-page .art-civil .art-stamp { color: #0b0b0b; border-color: rgb(11 11 11 / 40%); }
+.course-page .art-ds .art-stamp i, .course-page .art-cse .art-stamp i, .course-page .art-mech .art-stamp i, .course-page .art-civil .art-stamp i { color: rgb(11 11 11 / 55%); }
+.course-page .ds-bar { position: absolute; bottom: 52px; width: 16px; border-radius: 4px 4px 0 0; background: #0b0b0b; }
+.course-page .ds-bar.b1 { right: 100px; height: 28px; }
+.course-page .ds-bar.b2 { right: 78px; height: 46px; }
+.course-page .ds-bar.b3 { right: 56px; height: 36px; }
+.course-page .ds-bar.b4 { right: 34px; height: 66px; }
+.course-page .ds-dot { position: absolute; top: 22px; right: 30px; width: 10px; height: 10px; border-radius: 50%; background: #0b0b0b; box-shadow: -24px 14px 0 #0b0b0b, -48px 6px 0 #0b0b0b; }
+
+.course-page .art-cse { background: radial-gradient(rgb(11 11 11 / 10%) 1px, transparent 1.3px) 0 0 / 12px 12px, #f3f3ec; }
+.course-page .cse-brace { position: absolute; top: 12px; right: 26px; color: #0b0b0b; font: 800 48px "Manrope", sans-serif; text-shadow: 4px 4px 0 #c6ff00; }
+.course-page .cse-bits { position: absolute; top: 76px; right: 28px; color: rgb(11 11 11 / 55%); font: 600 10px/1.3 "JetBrains Mono", monospace; letter-spacing: 2px; }
+
+.course-page .art-it { background: radial-gradient(circle at 75% 30%, #2c3d00, #121212 62%); }
+.course-page .it-cloud { position: absolute; top: 30px; right: 36px; width: 74px; height: 30px; border-radius: 20px; background: #c6ff00; }
+.course-page .it-cloud::before { position: absolute; top: -18px; left: 14px; width: 34px; height: 34px; border-radius: 50%; background: #c6ff00; content: ""; }
+.course-page .it-cloud::after { position: absolute; top: -10px; left: 38px; width: 24px; height: 24px; border-radius: 50%; background: #c6ff00; content: ""; }
+.course-page .it-node { position: absolute; top: 80px; width: 8px; height: 8px; border-radius: 50%; background: #f3f3ec; }
+.course-page .it-node.n1 { right: 98px; } .course-page .it-node.n2 { right: 70px; } .course-page .it-node.n3 { right: 42px; }
+.course-page .it-node::before { position: absolute; bottom: 8px; left: 3px; width: 1px; height: 18px; background: rgb(243 243 236 / 50%); content: ""; }
+
+.course-page .art-ece { background: repeating-linear-gradient(90deg, #121212 0 22px, #181818 22px 23px); }
+.course-page .ece-wave { position: absolute; top: 16px; right: 22px; color: #c6ff00; font: 400 44px/1 "Manrope", sans-serif; letter-spacing: -6px; }
+.course-page .ece-chip { position: absolute; top: 70px; right: 44px; width: 44px; height: 30px; border: 2px solid #f3f3ec; border-radius: 4px; box-shadow: 0 0 0 4px #121212, 0 0 0 5px rgb(243 243 236 / 35%); }
+
+.course-page .art-eee { background: radial-gradient(circle at 70% 35%, #1f1f1f, #0b0b0b 70%); }
+.course-page .eee-bolt { position: absolute; top: 6px; right: 46px; z-index: 1; color: #c6ff00; font: 800 70px/1 "Manrope", sans-serif; text-shadow: 0 0 24px rgb(198 255 0 / 45%); }
+.course-page .eee-ring { position: absolute; top: 16px; right: 24px; width: 92px; height: 92px; border: 1px dashed rgb(198 255 0 / 50%); border-radius: 50%; }
+
+.course-page .art-civil { background: linear-gradient(180deg, #f3f3ec 60%, #e2e2d8); }
+.course-page .civil-arch { position: absolute; top: 34px; right: 26px; width: 110px; height: 55px; border: 6px solid #0b0b0b; border-bottom: 0; border-radius: 110px 110px 0 0; }
+.course-page .civil-deck { position: absolute; top: 34px; right: 18px; width: 126px; height: 8px; border-radius: 2px; background: #c6ff00; box-shadow: 0 2px 0 #0b0b0b; }
+
+.course-page .art-mech { background: repeating-linear-gradient(-45deg, #c6ff00 0 16px, #b2eb00 16px 32px); }
+.course-page .mech-gear { position: absolute; color: #0b0b0b; line-height: 1; }
+.course-page .mech-gear.g1 { top: 8px; right: 52px; font-size: 64px; }
+.course-page .mech-gear.g2 { top: 58px; right: 22px; font-size: 40px; }
+
+.course-page .art-csbs { background: radial-gradient(circle at 75% 30%, #2c3d00, #121212 62%); }
+.course-page .art-csbs::after { position: absolute; top: 14px; right: 19px; width: 102px; height: 102px; border: 1px solid rgb(198 255 0 / 40%); border-radius: 50%; content: ""; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .course-page .course-card:hover .mech-gear.g1 { transform: rotate(40deg); transition: transform .8s ease; }
+}
+@media (max-width: 600px) {
+  .course-page .course-facts { grid-template-columns: 1fr; }
+}

@@ -156,3 +156,7 @@
 .auth-submit--wide { width: 100%; margin-top: 1.5rem; }
 .auth-field input[aria-invalid="true"] { border-color: #ff8f70; }
 .field-hint.is-error, .auth-message { color: #ff8f70; }
+.field-hint.is-good { color: var(--lime); }
+.auth-submit--wide { justify-content: center; text-decoration: none; }
+.auth-switch { display: block; margin: 1rem auto 0; padding: .3rem; border: 0; background: none; color: var(--on-dark-mut); font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.auth-switch:hover { color: var(--lime); }

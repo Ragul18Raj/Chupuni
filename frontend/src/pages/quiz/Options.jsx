@@ -1,29 +1,28 @@
 const KEYS = ['A', 'B', 'C', 'D'];
 
-/* The four answer buttons. question.order is their shuffled order. */
-export default function Options({ ref, question, answer, removed, onPick }) {
-  const mono = question.mono || question.type === 'output';
-
-  const look = option => {
-    if (removed.includes(option)) return ' is-gone';
+/* The four answer buttons. Once answered, the server's answerIndex shows
+   which one was right. */
+export default function Options({ ref, question, answer, disabled, onPick }) {
+  const look = n => {
     if (!answer) return '';
-    if (option === question.answer) return ' is-right';
-    return option === answer.choice ? ' is-wrong' : ' is-dim';
+    if (n === answer.answerIndex) return ' is-right';
+    if (n === answer.choice) return ' is-wrong';
+    return ' is-dim';
   };
 
   return (
     <div className="options" role="group" aria-label="Answers" ref={ref}>
-      {question.order.map((option, position) => (
+      {question.options.map((text, n) => (
         <button
-          key={option}
+          key={n}
           type="button"
-          className={`option${mono ? ' is-mono' : ''}${look(option)}`}
-          disabled={Boolean(answer) || removed.includes(option)}
-          onClick={event => onPick(option, event.currentTarget)}
+          className={`option${question.snippet ? ' is-mono' : ''}${look(n)}`}
+          disabled={Boolean(answer) || disabled}
+          onClick={event => onPick(n, event.currentTarget)}
         >
-          <span className="option-key">{KEYS[position]}</span>
-          <span className="option-text">{question.options[option]}</span>
-          <span className="option-mark" aria-hidden="true">{option === question.answer ? '✓' : '✕'}</span>
+          <span className="option-key">{KEYS[n]}</span>
+          <span className="option-text">{text}</span>
+          <span className="option-mark" aria-hidden="true">{n === answer?.answerIndex ? '✓' : '✕'}</span>
         </button>
       ))}
     </div>

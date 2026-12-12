@@ -1,30 +1,28 @@
 import { Link } from 'react-router-dom';
 import { useAuth, useToast } from '../context/contexts.js';
-import { useStore } from '../hooks/useStore.js';
-import { bestScore } from '../lib/report.js';
-import { KEYS } from '../lib/storage.js';
+import { useApi } from '../hooks/useApi.js';
 
 export default function TopBar({ onSearch }) {
   const { user, logout } = useAuth();
   const toast = useToast();
-  const [history] = useStore(KEYS.history);
-  const best = bestScore(history);
+  const { data } = useApi(user ? '/progress/me' : null);
+  const average = data?.summary.averageBest;
 
   return (
     <header className="topbar">
       <div className="brand">
         <span className="brand-mark" aria-hidden="true">&lt;/&gt;</span>
         <div>
-          <h1>Chupuni <span>Learning Academy</span></h1>
-          <p className="brand-sub">Pre-Placement Training</p>
+          <h1>Chupuni <span>Course Learning Platform</span></h1>
+          <p className="brand-sub">Register · Read · Quiz · Rank</p>
         </div>
       </div>
 
       <div className="topbar-actions">
-        {best !== null && (
+        {average != null && (
           <p className="topbar-score">
             <span className="topbar-score-dot" aria-hidden="true" />
-            <span className="topbar-score-label">Best quiz</span> <b>{best}%</b>
+            <span className="topbar-score-label">Average best</span> <b>{average}%</b>
           </p>
         )}
         <button className="topbar-search" type="button" onClick={onSearch} aria-label="Search everything">
@@ -34,8 +32,8 @@ export default function TopBar({ onSearch }) {
         {user ? (
           <div className="topbar-user">
             <span className="avatar" aria-hidden="true">{user.name[0].toUpperCase()}</span>
-            <span className="topbar-name">{user.name}</span>
-            <button type="button" onClick={() => { logout(); toast('Logged out. See you soon.'); }}>Log out</button>
+            <span className="topbar-name" title={`@${user.username}`}>{user.name}</span>
+            <button type="button" onClick={async () => { await logout(); toast('Logged out. See you soon.'); }}>Log out</button>
           </div>
         ) : (
           <Link className="auth-link" to="/auth">Log in<span className="auth-link-more"> / Sign up</span></Link>

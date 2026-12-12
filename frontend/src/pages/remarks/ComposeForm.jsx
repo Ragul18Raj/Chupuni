@@ -1,60 +1,53 @@
 import { useState } from 'react';
 import ChoiceGroup from '../../components/ChoiceGroup.jsx';
 import { useAuth, useToast } from '../../context/contexts.js';
-import { useStore } from '../../hooks/useStore.js';
-import { KEYS } from '../../lib/storage.js';
+import { api } from '../../lib/api.js';
 import EnergyMeter from './EnergyMeter.jsx';
 import { TAGS, TOPICS } from './options.js';
 
 const MAX = 280;
 const RING = 2 * Math.PI * 9;
 
-function newId() {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-}
-
-export default function ComposeForm({ onPinned }) {
+/* Pins a remark to the shared wall (saved on the server, shown with your name) */
+export default function ComposeForm({ courses, onPinned }) {
   const { user } = useAuth();
   const toast = useToast();
-  const [, setNotes] = useStore(KEYS.remarks);
   const [energy, setEnergy] = useState(0);
   const [topic, setTopic] = useState('General');
+  const [courseSlug, setCourseSlug] = useState('');
   const [tags, setTags] = useState([]);
   const [text, setText] = useState('');
-  const [typedName, setTypedName] = useState(null); // null = not touched yet
-  const [error, setError] = useState(null);         // { message, count }
-  const name = typedName ?? user?.name ?? '';
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null); // { message, count }
   const left = MAX - text.length;
 
   const toggleTag = tag => setTags(tags.includes(tag) ? tags.filter(t => t !== tag) : [...tags, tag]);
   // count goes up every time, so the message shakes again on a second try
   const fail = message => setError({ message, count: (error?.count ?? 0) + 1 });
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     const message = text.trim();
     if (!energy) { fail('Pick a session energy first — tap one of the bars.'); return; }
     if (message.length < 3) { fail('Write a few words — even “more examples please” helps.'); return; }
 
-    const note = {
-      id: newId(),
-      date: new Date().toISOString(),
-      energy,
-      topic,
-      tags: TAGS.filter(t => tags.includes(t)),
-      text: message,
-      name: name.trim() || 'Anonymous learner',
-      plus: 0,
-      plussed: false,
-    };
-    if (!setNotes(list => [...list, note])) { toast("Couldn't save — browser storage is blocked."); return; }
-
-    setText('');
-    setEnergy(0);
-    setTags([]);
-    setError(null);
-    toast('Pinned to the wall.');
-    onPinned(note.id);
+    setBusy(true);
+    try {
+      const { remark } = await api('/remarks', {
+        method: 'POST',
+        body: { energy, topic, tags: TAGS.filter(t => tags.includes(t)), text: message, ...(courseSlug ? { courseSlug } : {}) },
+      });
+      setText('');
+      setEnergy(0);
+      setTags([]);
+      setError(null);
+      toast('Pinned to the wall.');
+      onPinned(remark);
+    } catch (err) {
+      fail(err.fields ? Object.values(err.fields)[0] : err.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -62,7 +55,7 @@ export default function ComposeForm({ onPinned }) {
       <div className="compose-intro">
         <p className="eyebrow">&gt; feedback --new</p>
         <h2 id="compose-title">Leave a <span className="hl">remark.</span></h2>
-        <p className="lead">How was the session? Pin a note to the wall &mdash; what clicked, what didn&apos;t, what you want next.</p>
+        <p className="lead">How was the session? Pin a note to the wall &mdash; what clicked, what didn&apos;t, what you want next. Other learners see it with your name.</p>
       </div>
 
       <form className="form" onSubmit={submit} noValidate>
@@ -79,6 +72,16 @@ export default function ComposeForm({ onPinned }) {
           />
         </div>
 
+        {courses.length > 0 && (
+          <div className="field">
+            <label className="label" htmlFor="remark-course">Course <span>(optional)</span></label>
+            <select id="remark-course" className="remark-select" value={courseSlug} onChange={event => setCourseSlug(event.target.value)}>
+              <option value="">No particular course</option>
+              {courses.map(c => <option key={c.course.slug} value={c.course.slug}>{c.course.title}</option>)}
+            </select>
+          </div>
+        )}
+
         <div className="field">
           <p className="label" id="tags-label">Quick tags <span>(pick any)</span></p>
           <div className="chips" role="group" aria-labelledby="tags-label">
@@ -92,7 +95,7 @@ export default function ComposeForm({ onPinned }) {
           <label className="label" htmlFor="remark-text">Your remark</label>
           <div className="textarea-wrap">
             <textarea
-              id="remark-text" maxLength={MAX} rows="4" placeholder="e.g. Flexbox finally makes sense. Grid next please!"
+              id="remark-text" maxLength={MAX} rows="4" placeholder="e.g. The DBMS normalisation notes finally made it click. More examples please!"
               value={text} onChange={event => { setText(event.target.value); setError(null); }}
             />
             <span className={`counter${left <= 30 ? ' is-near' : ''}`}>
@@ -106,14 +109,10 @@ export default function ComposeForm({ onPinned }) {
         </div>
 
         <div className="field field-row">
-          <div className="name-field">
-            <label className="label" htmlFor="remark-name">Name <span>(optional)</span></label>
-            <input
-              id="remark-name" type="text" maxLength="40" placeholder="Anonymous learner" autoComplete="off"
-              value={name} onChange={event => setTypedName(event.target.value)}
-            />
-          </div>
-          <button className="btn btn-primary btn-big" type="submit">Pin it to the wall <span aria-hidden="true">&rarr;</span></button>
+          <p className="name-field remark-as">Posting as <b>{user.name}</b> <span>@{user.username}</span></p>
+          <button className="btn btn-primary btn-big" type="submit" disabled={busy}>
+            {busy ? 'Pinning…' : 'Pin it to the wall'} <span aria-hidden="true">&rarr;</span>
+          </button>
         </div>
         {error && <p className="form-error shake" role="alert" key={error.count}>{error.message}</p>}
       </form>

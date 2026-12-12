@@ -13,3 +13,4 @@ Thumbs.db
 # Local environment files
 .env
 .env.*
+!.env.example
