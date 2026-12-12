@@ -1,0 +1,77 @@
+/* Study Material page: same black, white and lime theme as the rest */
+.study-page {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3.5vw, 2.5rem) 3.5rem;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.study-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+.study-eyebrow { font: .8rem var(--font-mono); color: var(--on-dark-mut); }
+.study-head h2 { margin: .45rem 0 .6rem; font: 800 clamp(2rem, 4.4vw, 3.2rem)/1 var(--font-display); letter-spacing: -.035em; }
+.study-head h2 span { color: var(--lime); }
+.study-lead { max-width: 56ch; color: var(--on-dark-mut); }
+.study-progress { width: 190px; font: .8rem var(--font-mono); color: var(--on-dark-mut); }
+.study-progress b { font: 800 1.8rem/1 var(--font-display); color: var(--on-dark); }
+.study-progress small { font-size: 1rem; font-weight: 500; color: var(--on-dark-mut); }
+.study-progress div { height: 8px; margin-top: .5rem; overflow: hidden; border-radius: 99px; background: var(--black-3); }
+.study-progress i { display: block; height: 100%; background: var(--lime); transition: width .5s var(--ease); }
+
+.study-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; margin-bottom: 1.5rem; }
+.study-modes { display: inline-flex; gap: 4px; padding: 4px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--black-2); }
+.study-modes button { padding: .5rem 1rem; border: 0; border-radius: 8px; background: none; color: var(--on-dark-mut); font-weight: 600; cursor: pointer; }
+.study-modes button[aria-checked="true"] { background: var(--lime); color: var(--ink); }
+.study-filters { display: flex; flex-wrap: wrap; gap: .45rem; }
+.study-filters button { padding: .4rem .85rem; border: 1.5px solid var(--line); border-radius: 99px; background: none; color: var(--on-dark-mut); font-size: .85rem; cursor: pointer; }
+.study-filters button:hover { color: var(--on-dark); border-color: var(--on-dark-mut); }
+.study-filters button[aria-checked="true"] { background: var(--on-dark); border-color: var(--on-dark); color: var(--ink); }
+.study-tools input { flex: 1; min-width: 170px; padding: .6rem .9rem; color: inherit; background: var(--black-2); border: 1.5px solid var(--line); border-radius: 10px; font: inherit; font-size: .88rem; color-scheme: dark; }
+.study-tools input:focus { border-color: var(--lime); outline: none; }
+.study-tools input::placeholder { color: var(--on-dark-mut); }
+.study-none { padding: 3rem 1rem; border: 2px dashed var(--line); border-radius: 14px; text-align: center; color: var(--on-dark-mut); }
+
+.study-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 1rem; }
+.note-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 1.15rem; border: 1.5px solid var(--line); border-radius: 14px; background: var(--black-2); transition: border-color .2s, box-shadow .3s var(--ease); }
+.note-card:hover { border-color: var(--on-dark-mut); }
+.note-card.is-linked { border-color: var(--lime); box-shadow: 5px 5px 0 var(--lime); }
+.note-meta { display: flex; justify-content: space-between; width: 100%; font: 600 .7rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--lime); }
+.note-meta b { color: var(--on-dark); font-weight: 600; }
+.note-card h3 { margin: .5rem 0 .35rem; font: 800 1.25rem var(--font-display); letter-spacing: -.01em; }
+.note-tip { margin-bottom: .9rem; color: #cfcfc8; font-size: .9rem; overflow-wrap: anywhere; }
+.note-card > button { margin-top: auto; padding: .45rem .9rem; border: 1.5px solid var(--line); border-radius: 99px; background: none; color: var(--on-dark-mut); font-size: .82rem; font-weight: 600; cursor: pointer; }
+.note-card > button:hover { border-color: var(--lime); color: var(--lime); }
+.note-card.is-known > button { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+
+.study-page .code { width: 100%; margin: 0 0 .9rem; padding: .8rem .9rem; overflow-x: auto; border: 1px solid var(--line); border-left: 3px solid var(--lime); border-radius: 8px; background: var(--black); color: #cfcfc8; font: .78rem/1.65 var(--font-mono); }
+.study-page .code code { font: inherit; }
+.study-page .tok-tag { color: var(--lime); }
+.study-page .tok-str { color: #e9e9b8; }
+.study-page .tok-key { color: var(--on-dark); font-weight: 600; }
+.study-page .tok-num { color: #d7ff6b; }
+.study-page .tok-attr { color: #b8b8b0; }
+.study-page .tok-note { color: var(--on-dark-mut); }
+
+/* Flashcards: both sides sit in the same place and the card turns in 3D */
+.flash { display: grid; justify-items: center; gap: 1.1rem; }
+.flash-count { font: .8rem var(--font-mono); color: var(--on-dark-mut); }
+.flash-card { display: grid; width: min(540px, 100%); min-height: 320px; transform-style: preserve-3d; transition: transform .6s var(--ease); animation: flash-in .4s var(--ease); }
+.flash-card.is-flipped { transform: perspective(1200px) rotateY(180deg); }
+@keyframes flash-in { from { opacity: 0; translate: 40px 0; } }
+.flash-side { grid-area: 1 / 1; min-width: 0; padding: 1.75rem; border-radius: 18px; backface-visibility: hidden; }
+.flash-front { display: grid; place-content: center; justify-items: center; gap: .7rem; border: 0; background: var(--lime); color: var(--ink); cursor: pointer; }
+.flash-front span { font: 600 .75rem var(--font-mono); text-transform: uppercase; letter-spacing: .1em; }
+.flash-front b { font: 800 clamp(1.9rem, 6vw, 2.8rem)/1.05 var(--font-display); letter-spacing: -.03em; }
+.flash-back { display: flex; flex-direction: column; justify-content: center; border: 1.5px solid var(--lime); background: var(--black-2); transform: rotateY(180deg); }
+.flash-back b { font: 800 1.35rem var(--font-display); color: var(--lime); }
+.flash-back p { margin: .4rem 0 1rem; overflow-wrap: anywhere; }
+.flash-actions { display: flex; gap: .7rem; }
+.flash-actions button, .flash-done button { display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1.2rem; border: 1.5px solid var(--line); border-radius: 10px; background: none; font-weight: 600; cursor: pointer; }
+.flash-actions button:hover { border-color: var(--lime); }
+.flash-actions .is-main, .flash-done button { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.flash-done { display: grid; justify-items: center; gap: .4rem; padding: 3.5rem 1rem; border: 2px dashed var(--line); border-radius: 14px; color: var(--on-dark-mut); }
+.flash-done p { font: 800 1.8rem var(--font-display); color: var(--on-dark); }
+.flash-done button { margin-top: .8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .study-page * { transition-duration: .01ms !important; animation: none !important; }
+}

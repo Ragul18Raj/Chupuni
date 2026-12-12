@@ -1,0 +1,229 @@
+/* =========================================================
+   CHUPUNI LEARNING ACADEMY — SHARED STYLES
+   Theme: black · white · electric lime
+   Sections:
+   1. Design tokens (colors, fonts, sizes)
+   2. Reset & base
+   3. Top title bar
+   4. Shared: toast, pop-up, crash message
+   Each page has its own file, and every rule in it starts with
+   the page class (.quiz-page, .course-page…) so pages cannot
+   change each other by accident.
+   ========================================================= */
+
+/* 1. Design tokens — change these to re-theme the whole page */
+:root {
+  --black:       #0b0b0b;   /* stage + top bar */
+  --black-2:     #141414;   /* raised surfaces on black */
+  --black-3:     #1e1e1e;
+  --line:        #2a2a2a;   /* borders on black */
+  --paper:       #f3f3ec;   /* menu rail (off-white) */
+  --paper-2:     #e6e6dd;
+  --paper-line:  #d4d4c9;
+  --ink:         #0b0b0b;   /* text on paper */
+  --ink-mut:     #5f5f58;
+  --on-dark:     #f3f3ec;   /* text on black */
+  --on-dark-mut: #8d8d86;
+  --lime:        #c6ff00;   /* electric lime — the one accent */
+  --lime-deep:   #a8db00;
+  --lime-soft:   rgba(198, 255, 0, .14);
+
+  --topbar-h:    72px;
+  --rail-w:      clamp(270px, 25vw, 340px);
+  --panel-w:     100vw;     /* the panel covers the full screen */
+  --radius:      12px;
+  --ease:        cubic-bezier(.22, 1, .36, 1);
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body:    "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", Consolas, monospace;
+}
+
+/* 2. Reset & base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--on-dark);
+  background: var(--black);
+  -webkit-font-smoothing: antialiased;
+}
+body.panel-open { overflow: hidden; }        /* stop page scroll behind the panel */
+h1, h2, p, figure { margin: 0; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--lime); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+kbd {
+  display: inline-grid; place-items: center;
+  min-width: 1.6em; height: 1.6em;
+  padding: 0 .35em;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  border: 1px solid currentColor;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+
+/* 3. Top title bar */
+.topbar {
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 clamp(1rem, 3vw, 2.25rem);
+  background: var(--black);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+}
+.brand { display: flex; align-items: center; gap: .85rem; }
+.brand-mark {
+  display: grid; place-items: center;
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  background: var(--lime);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: .9rem;
+  transform: rotate(-6deg);
+  box-shadow: 3px 3px 0 var(--on-dark);
+  transition: transform .4s var(--ease);
+}
+.brand:hover .brand-mark { transform: rotate(4deg) scale(1.05); }
+.brand h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.brand h1 span { font-weight: 500; color: var(--on-dark-mut); }
+.brand-sub {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.topbar-score {
+  display: flex; align-items: center; gap: .5rem;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  color: var(--on-dark-mut);
+  border: 1px solid var(--line);
+  padding: .4rem .8rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.topbar-score[hidden] { display: none; }
+.topbar-score b { color: var(--lime); font-weight: 600; }
+.topbar-score-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 0 var(--lime);
+  animation: ping 2.2s infinite;
+}
+@keyframes ping { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.auth-link,
+.auth-back {
+  color: var(--on-dark);
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+.auth-link {
+  display: inline-flex;
+  align-items: center;
+  padding: .65rem .9rem;
+  white-space: pre;
+  color: var(--ink);
+  background: var(--lime);
+  border: 1px solid var(--lime);
+  border-radius: 8px;
+}
+
+.auth-link:hover { background: var(--lime-deep); border-color: var(--lime-deep); }
+.auth-back:hover { color: var(--lime); }
+.topbar-search {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .5rem .7rem;
+  color: var(--on-dark-mut);
+  background: var(--black-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.topbar-search:hover { color: var(--on-dark); border-color: var(--lime); }
+.topbar-search svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.topbar-user { display: flex; align-items: center; gap: .6rem; font-size: .82rem; }
+.topbar-name { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-user button { padding: .4rem 0; color: var(--on-dark-mut); background: none; border: 0; cursor: pointer; white-space: nowrap; }
+.topbar-user button:hover { color: var(--lime); }
+.avatar {
+  display: grid; place-items: center;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--lime); color: var(--ink);
+  font-weight: 700;
+}
+
+/* 4. Shared: toast, pop-up, crash message */
+.app-toast {
+  position: fixed; left: 50%; bottom: 1.5rem;
+  z-index: 40;
+  max-width: calc(100vw - 2rem);
+  padding: .7rem 1.1rem;
+  border-radius: 10px;
+  background: var(--lime); color: var(--ink);
+  font-size: .88rem; font-weight: 600;
+  box-shadow: 4px 4px 0 var(--on-dark);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity .25s, transform .3s var(--ease);
+}
+.app-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* <dialog> comes with its own size, border and colour: clear them */
+.modal {
+  width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  margin: 0; padding: 0;
+  border: 0;
+  color: inherit;
+}
+.modal::backdrop { background: none; }
+
+.crash { min-height: 60vh; display: grid; place-content: center; justify-items: center; gap: .6rem; padding: 1rem; text-align: center; color: var(--on-dark-mut); }
+.crash-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--on-dark); }
+.crash button { margin-top: .5rem; padding: .7rem 1.2rem; border: 0; border-radius: 8px; background: var(--lime); color: var(--ink); font-weight: 600; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .topbar-search span, .topbar-search kbd { display: none; }
+}
+@media (max-width: 560px) {
+  :root { --topbar-h: 64px; }
+  .brand h1 span, .brand-sub, .auth-link-more, .topbar-name, .topbar-score-label { display: none; }
+  .brand-mark { width: 36px; height: 36px; font-size: .78rem; }
+  .topbar-score { font-size: .7rem; padding: .3rem .6rem; }
+  .topbar-actions { gap: .4rem; }
+  .auth-link { padding: .55rem .65rem; font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar *, .app-toast { transition-duration: .01ms !important; animation: none !important; }
+}
