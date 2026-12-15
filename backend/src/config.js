@@ -18,6 +18,9 @@ export const config = {
   clientOrigin: env.CLIENT_ORIGIN ?? 'http://localhost:5510',
   // Activity days (for the consistency chart) are counted in this time zone
   timeZone: env.APP_TIMEZONE ?? 'Asia/Kolkata',
+  // OpenAI key for the study assistant (AI_API in .env). Chat is off without it.
+  aiApiKey: env.AI_API?.trim() || '',
+  aiModel: env.AI_MODEL?.trim() || 'gpt-4o-mini',
   cookieName: 'chupuni_token',
   sessionDays: 7,
 };

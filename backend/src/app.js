@@ -5,6 +5,7 @@ import mongoose from 'mongoose';
 import { errorHandler, notFound } from './errors.js';
 import { requireAuth } from './middleware/auth.js';
 import { authRouter } from './routes/auth.js';
+import { chatRouter } from './routes/chat.js';
 import { catalogRouter } from './routes/catalog.js';
 import { learningRouter } from './routes/learning.js';
 import { progressRouter } from './routes/progress.js';
@@ -29,7 +30,7 @@ export function createApp() {
   // Everything below needs a logged-in learner; checked once here
   const members = express.Router();
   members.use(requireAuth);
-  members.use(learningRouter, quizRouter, progressRouter, remarksRouter);
+  members.use(learningRouter, quizRouter, progressRouter, remarksRouter, chatRouter);
   members.use(() => { throw notFound('That API route'); });
   api.use(members);
 
