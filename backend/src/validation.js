@@ -45,3 +45,14 @@ export const remarkSchema = z.object({
     .max(280, 'Keep it under 280 characters.'),
   courseSlug: z.string().trim().optional(),
 });
+
+export const chatSchema = z.object({
+  // Optional: focus the assistant on one registered course
+  courseSlug: z.string().trim().min(1).optional(),
+  // The conversation so far, oldest first; it must end with the learner's question
+  messages: z.array(z.object({
+    role: z.enum(['user', 'assistant']),
+    content: z.string().trim().min(1).max(2000, 'Keep each message under 2000 characters.'),
+  })).min(1, 'Write a message first.').max(12)
+    .refine(list => list.at(-1).role === 'user', 'The last message must be yours.'),
+});

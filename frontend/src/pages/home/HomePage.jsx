@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import ChatPanel from '../../components/ChatPanel.jsx';
 import CommandPalette from '../../components/CommandPalette.jsx';
 import SidePanel from '../../components/SidePanel.jsx';
 import TopBar from '../../components/TopBar.jsx';
@@ -61,6 +62,7 @@ export default function HomePage() {
         </main>
       </div>
       <SidePanel section={section} onClose={close} />
+      <ChatPanel />
       {searching && <CommandPalette onClose={() => setSearching(false)} />}
     </>
   );
